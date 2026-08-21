@@ -64,7 +64,7 @@ const PROFILE = {
 };
 
 const STATS = [
-  { label: "Projects Built", value: "2+" },
+  { label: "Projects Built", value: "3+" },
   { label: "CGPA", value: "7.95" },
   { label: "Users Served", value: "500+" },
   { label: "Certifications", value: "1" },
@@ -91,6 +91,7 @@ const SKILLS = [
     group: "Backend",
     items: [
       "Spring Boot",
+      "Spring Security",
       "Node.js",
       "Express.js",
       "REST APIs",
@@ -99,7 +100,7 @@ const SKILLS = [
   },
   {
     group: "Databases",
-    items: ["MySQL", "MongoDB"],
+    items: ["MySQL", "MongoDB", "Spring Data JPA", "Hibernate", "Flyway"],
   },
   {
     group: "Tools & Technologies",
@@ -140,6 +141,19 @@ const EXPERIENCE = [
 ];
 
 const PROJECTS = [
+  {
+    name: "EduCore SMS — School Management System",
+    desc: "Enterprise-grade School Management System with dual-portal architecture — an Admin/Faculty portal for admissions, attendance, exams, and fee management, and a Parent portal with child data isolation for real-time progress monitoring. Features auto-grading engine, Flyway-managed 16-table relational schema, and role-based JWT authentication.",
+    stack: ["Spring Boot", "React.js", "MySQL", "Spring Security", "JWT", "Flyway"],
+    highlights: [
+      "Dual-portal architecture (Admin/Faculty + Parent)",
+      "Duplicate-safe attendance with <75% defaulter alerts",
+      "Auto-grading engine & multi-installment fee tracking",
+      "16-table relational DB with Flyway migrations",
+    ],
+    link: "https://github.com/Nileshsanpada",
+    featured: true,
+  },
   {
     name: "Opportunex — Job Portal",
     desc: "A job portal that bridges students seeking opportunities with recruiters, with a responsive React frontend and a scalable Node/Express backend.",
@@ -488,10 +502,112 @@ export default function Portfolio() {
           <SectionLabel>What I've built</SectionLabel>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(26px,4vw,36px)" }}>Projects</h2>
 
-          <div className="grid md:grid-cols-2 gap-6 mt-10">
-            {PROJECTS.map((p) => (
+          {/* Featured Project */}
+          {PROJECTS.filter((p) => p.featured).map((p) => (
+            <div
+              key={p.name}
+              className="glow rounded-2xl overflow-hidden mt-10"
+              style={{
+                background: C.card,
+                border: `1px solid ${C.border}`,
+                position: "relative",
+              }}
+            >
+              {/* Gradient accent bar */}
+              <div style={{ height: 4, background: C.gradient }} />
+              <div className="p-6 md:p-8">
+                <div className="flex flex-wrap items-center gap-3 mb-4">
+                  <span
+                    className="px-3 py-1 rounded-full"
+                    style={{
+                      background: `${C.violet}22`,
+                      border: `1px solid ${C.violet}55`,
+                      fontSize: 11,
+                      fontWeight: 700,
+                      letterSpacing: 1.5,
+                      textTransform: "uppercase",
+                      color: C.violet,
+                    }}
+                  >
+                    ★ Featured Project
+                  </span>
+                </div>
+
+                <div className="flex items-start justify-between gap-4">
+                  <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: "clamp(18px,3vw,24px)" }}>
+                    <GradientText>{p.name}</GradientText>
+                  </h3>
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg flex-shrink-0"
+                    style={{
+                      background: C.bg,
+                      border: `1px solid ${C.border}`,
+                      fontSize: 12,
+                      fontWeight: 600,
+                      color: C.cyan,
+                    }}
+                  >
+                    <ExternalLink size={13} /> View
+                  </a>
+                </div>
+
+                <p style={{ fontSize: 14, color: C.sub, lineHeight: 1.8, marginTop: 12, maxWidth: 720 }}>
+                  {p.desc}
+                </p>
+
+                {/* Highlights grid */}
+                {p.highlights && (
+                  <div className="grid sm:grid-cols-2 gap-3 mt-6">
+                    {p.highlights.map((h) => (
+                      <div
+                        key={h}
+                        className="flex items-start gap-2.5 px-4 py-3 rounded-xl"
+                        style={{ background: C.bg, border: `1px solid ${C.border}` }}
+                      >
+                        <span style={{ color: C.cyan, marginTop: 2, flexShrink: 0 }}>✓</span>
+                        <span style={{ fontSize: 13, color: C.text, lineHeight: 1.5 }}>{h}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Tech stack */}
+                <div className="flex flex-wrap gap-2 mt-6">
+                  {p.stack.map((s) => (
+                    <span
+                      key={s}
+                      className="px-3 py-1.5 rounded-lg"
+                      style={{
+                        background: `${C.violet}15`,
+                        border: `1px solid ${C.violet}33`,
+                        fontSize: 12,
+                        fontWeight: 500,
+                        color: C.cyan,
+                      }}
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+
+          {/* Other Projects */}
+          <div className="grid md:grid-cols-2 gap-6 mt-8">
+            {PROJECTS.filter((p) => !p.featured).map((p) => (
               <div key={p.name} className="glow rounded-2xl overflow-hidden flex flex-col" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-                <div className="h-36" style={{ background: C.gradient, opacity: 0.85 }} />
+                <div className="h-32 relative" style={{ background: C.gradient, opacity: 0.85 }}>
+                  <div
+                    className="absolute inset-0 flex items-center justify-center"
+                    style={{ background: "rgba(0,0,0,0.15)" }}
+                  >
+                    <Code2 size={36} color="rgba(255,255,255,0.5)" />
+                  </div>
+                </div>
                 <div className="p-6 flex flex-col gap-3 flex-1">
                   <div className="flex items-start justify-between">
                     <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 17 }}>{p.name}</h3>
