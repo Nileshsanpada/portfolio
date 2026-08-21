@@ -151,7 +151,7 @@ const PROJECTS = [
       "Auto-grading engine & multi-installment fee tracking",
       "16-table relational DB with Flyway migrations",
     ],
-    link: "https://github.com/Nileshsanpada",
+    link: "https://school-management-system-n8pj.vercel.app/login",
     featured: true,
   },
   {
