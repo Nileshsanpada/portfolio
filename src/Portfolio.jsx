@@ -47,9 +47,9 @@ const PROFILE = {
   tagline:
     "Building scalable full-stack web applications using Java, Spring Boot, React.js, and modern web technologies.",
   bio:
-    "Computer Science graduate passionate about developing high-performance web applications. Skilled in Java, Spring Boot, React.js, Node.js, MySQL, and MongoDB with hands-on experience building production-ready projects. Available for full-time roles & freelance projects.",
-  location: "Indore, Madhya Pradesh, India",
-  email: "nilesh.sanpada1611@gmail.com",
+    "Computer Science graduate with hands-on experience building software projects using Java, Spring Boot, JavaScript, React.js, REST APIs, and SQL. Experienced in developing backend services, integrating frontend applications with APIs, and building reliable software systems. Open to engineering roles & freelance opportunities.",
+  location: "Bengaluru, India",
+  email: "nileshsanpada@gmail.com",
   phone: "+91 8827256350",
   github: "https://github.com/Nileshsanpada",
   linkedin: "https://linkedin.com/in/nilesh-sanpada",
@@ -57,9 +57,9 @@ const PROFILE = {
 };
 
 const STATS = [
-  { label: "Projects Built", value: "3+" },
-  { label: "CGPA", value: "7.95" },
-  { label: "Users Served", value: "500+" },
+  { label: "Projects Built", value: "4+" },
+  { label: "CGPA", value: "8.0 / 10" },
+  { label: "Location", value: "Bengaluru" },
   { label: "Certifications", value: "1" },
 ];
 
@@ -68,51 +68,50 @@ const NAV = ["About", "Skills", "Services", "Experience", "Projects", "Education
 const SKILLS = [
   {
     group: "Programming Languages",
-    items: ["Java", "JavaScript", "SQL", "C", "C++"],
+    items: ["Java", "JavaScript", "SQL", "Python", "C", "C++"],
   },
   {
-    group: "Frontend",
-    items: [
-      "React.js",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "Material UI",
-    ],
-  },
-  {
-    group: "Backend",
+    group: "Backend Development",
     items: [
       "Spring Boot",
-      "Spring Security",
+      "REST APIs",
+      "JDBC",
       "Node.js",
       "Express.js",
-      "REST APIs",
-      "JWT Authentication",
+      "Spring Security",
+      "JWT Auth",
     ],
   },
   {
-    group: "Databases",
+    group: "Frontend Development",
+    items: ["React.js", "HTML5", "CSS3", "Tailwind CSS", "JavaScript"],
+  },
+  {
+    group: "Databases & ORM",
     items: ["MySQL", "MongoDB", "Spring Data JPA", "Hibernate", "Flyway"],
   },
   {
-    group: "Tools & Technologies",
+    group: "Computer Science Fundamentals",
     items: [
-      "Git",
-      "GitHub",
-      "Postman",
-      "Maven",
-      "VS Code",
+      "Data Structures & Algorithms",
+      "Object-Oriented Programming (OOP)",
+      "DBMS",
+      "HTTP Protocol",
+      "API Design",
     ],
   },
   {
-    group: "Core Computer Science",
+    group: "Tools & DevOps",
     items: [
-      "Data Structures & Algorithms",
-      "Object-Oriented Programming",
-      "Operating Systems",
-      "Computer Networks",
-      "DBMS",
+      "Git",
+      "GitHub",
+      "Maven",
+      "npm",
+      "VS Code",
+      "Linux",
+      "Docker (Basics)",
+      "Jenkins",
+      "AWS (Basics)",
     ],
   },
 ];
@@ -120,27 +119,27 @@ const SKILLS = [
 const SERVICES = [
   {
     title: "Full-Stack Web Applications",
-    desc: "Custom end-to-end web applications built with Spring Boot, React.js, and modern databases tailored for high performance and scalability.",
+    desc: "Custom end-to-end web applications built with Java Spring Boot, React.js, and modern databases tailored for high performance and reliability.",
     icon: Globe,
     features: ["Modern React Frontend", "Spring Boot / Node Backend", "Relational & NoSQL Databases"],
   },
   {
     title: "Custom Admin Portals & Dashboards",
-    desc: "Enterprise-grade dashboards with role-based access control (RBAC), real-time data tracking, automated workflows, and reporting.",
+    desc: "Enterprise-grade portals with role-based access control (RBAC), real-time data tracking, automated workflows, and reporting.",
     icon: Layers,
-    features: ["JWT Authentication", "Role Isolation & Security", "Data Visualization & Export"],
+    features: ["JWT Authentication", "Role Isolation & Security", "Data Visualization & Analytics"],
   },
   {
-    title: "RESTful APIs & Backend Services",
-    desc: "Secure, optimized RESTful microservices and APIs designed with clean architecture, database migrations, and comprehensive integration testing.",
+    title: "RESTful APIs & Backend Architecture",
+    desc: "Secure, optimized RESTful microservices and APIs designed with clean controller-service-repository architecture and database persistence.",
     icon: Zap,
     features: ["Spring Security & JWT", "Database Schema Optimization", "Postman API Documentation"],
   },
   {
     title: "Frontend UI/UX Optimization",
-    desc: "Transforming design ideas into responsive, pixel-perfect, and ultra-fast user interfaces using React and modern CSS frameworks.",
+    desc: "Transforming design ideas into responsive, pixel-perfect, and fast user interfaces using React and modern CSS frameworks.",
     icon: Sparkles,
-    features: ["Mobile-Responsive Layouts", "Tailwind CSS & Material UI", "SEO & Performance Tuning"],
+    features: ["Mobile-Responsive Layouts", "Tailwind CSS Styling", "SEO & Performance Tuning"],
   },
 ];
 
@@ -176,16 +175,28 @@ const PROJECTS = [
     featured: true,
   },
   {
-    name: "Opportunex — Job Portal",
-    desc: "A job portal that bridges students seeking opportunities with recruiters, featuring a responsive React frontend, applicant management, and a scalable Node/Express backend.",
-    stack: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
+    name: "Secure Task Management REST API",
+    desc: "Developed a secure REST API for task management using Spring Boot, Spring Security, JWT authentication, JPA, and MySQL. Features role-based authorization, structured request/response handling, and exception validation for reliable API behavior.",
+    stack: ["Spring Boot", "Spring Security", "JWT", "JPA", "Hibernate", "MySQL"],
+    highlights: [
+      "Role-based authorization & JWT endpoint protection",
+      "CRUD operations with structured error/response handling",
+      "Database persistence with JPA & Hibernate validation",
+    ],
     link: "https://github.com/Nileshsanpada",
     githubLink: "https://github.com/Nileshsanpada",
   },
   {
-    name: "Full Stack E-Commerce App",
-    desc: "Production-style e-commerce application with authentication, product catalog filtering, cart state management, checkout flow, and order management.",
-    stack: ["Spring Boot", "React.js", "MySQL", "Material UI", "Tailwind CSS"],
+    name: "Full-Stack Authentication Application",
+    desc: "Full-stack authentication application connecting a React.js frontend with Spring Boot REST APIs and MySQL. Implemented registration, login, input validation, HTTP exception handling, and controller-service-repository architecture.",
+    stack: ["React.js", "Spring Boot", "REST API", "MySQL", "JavaScript"],
+    link: "https://github.com/Nileshsanpada",
+    githubLink: "https://github.com/Nileshsanpada",
+  },
+  {
+    name: "MERN Stack Web Application",
+    desc: "Developed a full-stack web application using React.js, Node.js, Express.js, and MongoDB. Created RESTful APIs and integrated frontend components with backend services for data-driven functionality.",
+    stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
     link: "https://github.com/Nileshsanpada",
     githubLink: "https://github.com/Nileshsanpada",
   },
@@ -196,7 +207,7 @@ const EDUCATION = [
     degree: "Bachelor of Technology (B.Tech) — Computer Science & Engineering",
     school: "Medi-Caps University, Indore",
     period: "2021 – 2025",
-    score: "CGPA: 7.95/10",
+    score: "CGPA: 8.0 / 10",
   },
   {
     degree: "Higher Secondary (Class XII)",
@@ -213,7 +224,7 @@ const EDUCATION = [
 ];
 
 const CERTS = [
-  { name: "MERN Stack Certification", issuer: "Sanchit Sir (Ex-Amazon Backend Engineer)", detail: "Full-stack development with React, Node.js, EJS, Mongoose, auth & API design." },
+  { name: "MERN Stack Certification", issuer: "CipherSchools", detail: "Full-stack development with React, Node.js, Express, MongoDB, JWT auth & RESTful API design." },
 ];
 
 /* --------------------------------- helpers ---------------------------------- */
@@ -282,8 +293,7 @@ export default function Portfolio() {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
     
-    // Open mailto fallback
-    const mailtoUri = `mailto:${PROFILE.email}?subject=${encodeURIComponent(formData.subject || "Project Inquiry from Portfolio")}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+    const mailtoUri = `mailto:${PROFILE.email}?subject=${encodeURIComponent(formData.subject || "Inquiry from Portfolio")}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
     window.location.href = mailtoUri;
     
     setFormSubmitted(true);
@@ -415,7 +425,7 @@ export default function Portfolio() {
             <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: "clamp(20px,3vw,28px)", marginTop: 10 }}>
               <GradientText>{PROFILE.role}</GradientText>
             </h2>
-            <p style={{ fontFamily: FONT_BODY, fontSize: 16, color: C.sub, marginTop: 18, maxWidth: 460, lineHeight: 1.7 }}>
+            <p style={{ fontFamily: FONT_BODY, fontSize: 15.5, color: C.sub, marginTop: 18, maxWidth: 480, lineHeight: 1.7 }}>
               {PROFILE.bio}
             </p>
             <div className="flex items-center gap-2 mt-4" style={{ color: C.sub, fontSize: 13.5 }}>
@@ -439,7 +449,7 @@ export default function Portfolio() {
                 className="flex items-center gap-2 px-6 py-3.5 rounded-full hover:border-indigo-400 transition-colors"
                 style={{ border: `1px solid ${C.border}`, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 14, color: C.text, background: `${C.card}88` }}
               >
-                View Work <ArrowRight size={16} color={C.cyan} />
+                View Projects <ArrowRight size={16} color={C.cyan} />
               </button>
             </div>
 
@@ -457,7 +467,7 @@ export default function Portfolio() {
                 style={{ background: C.gradient, boxShadow: `0 40px 90px -20px ${C.violet}66` }}
               >
                 <div
-                  className="w-[92%] h-[92%] rounded-full overflow-hidden"
+                  className="w-[94%] h-[94%] rounded-full overflow-hidden"
                   style={{ background: C.bg }}
                 >
                   <img
@@ -473,7 +483,7 @@ export default function Portfolio() {
                 </div>
               </div>
               
-              {/* Floating Status Badge */}
+              {/* Profile Photo Sub-Badge */}
               <div
                 className="absolute -bottom-2 -left-4 px-4 py-2.5 rounded-xl flex items-center gap-2.5 shadow-xl"
                 style={{ background: C.card, border: `1px solid ${C.border}` }}
@@ -483,7 +493,7 @@ export default function Portfolio() {
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
                 </span>
                 <span style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: C.text }}>
-                  Available for Hire & Freelancing
+                  Full Stack Java & React Developer
                 </span>
               </div>
             </div>
@@ -495,7 +505,7 @@ export default function Portfolio() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {STATS.map((s) => (
               <div key={s.label} className="rounded-xl p-5 text-center" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-                <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 26 }}>
+                <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 24 }}>
                   <GradientText>{s.value}</GradientText>
                 </p>
                 <p style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: C.sub, marginTop: 4 }}>{s.label}</p>
@@ -510,7 +520,7 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <SectionLabel>What I work with</SectionLabel>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(26px,4vw,36px)" }}>
-            Skills & Technologies
+            Technical Skills
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
             {SKILLS.map((g) => (
@@ -536,15 +546,15 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* SERVICES (FOR FREELANCING & CLIENTS) */}
+      {/* SERVICES */}
       <section id="services" className="py-20">
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <SectionLabel>Services I Offer</SectionLabel>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(26px,4vw,36px)" }}>
-            How I Can Help Your Business
+            How I Can Add Value
           </h2>
           <p style={{ color: C.sub, fontSize: 15, marginTop: 8, maxWidth: 600 }}>
-            Building custom software solutions, scalable backends, and modern web applications for startups & clients.
+            Building custom software solutions, scalable backends, and modern web applications.
           </p>
 
           <div className="grid sm:grid-cols-2 gap-6 mt-10">
@@ -575,7 +585,7 @@ export default function Portfolio() {
                       className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider hover:opacity-80 transition-opacity"
                       style={{ color: C.cyan }}
                     >
-                      Discuss Project <ArrowRight size={14} />
+                      Get in Touch <ArrowRight size={14} />
                     </button>
                   </div>
                 </div>
@@ -730,7 +740,7 @@ export default function Portfolio() {
           ))}
 
           {/* Other Projects */}
-          <div className="grid md:grid-cols-2 gap-6 mt-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
             {PROJECTS.filter((p) => !p.featured).map((p) => (
               <div key={p.name} className="glow rounded-2xl overflow-hidden flex flex-col" style={{ background: C.card, border: `1px solid ${C.border}` }}>
                 <div className="h-28 relative" style={{ background: C.gradient, opacity: 0.85 }}>
@@ -743,13 +753,13 @@ export default function Portfolio() {
                 </div>
                 <div className="p-6 flex flex-col gap-3 flex-1">
                   <div className="flex items-start justify-between">
-                    <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 17 }}>{p.name}</h3>
+                    <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 16 }}>{p.name}</h3>
                     <a href={p.link} target="_blank" rel="noreferrer"><ExternalLink size={16} color={C.cyan} /></a>
                   </div>
-                  <p style={{ fontSize: 13.5, color: C.sub, lineHeight: 1.7 }}>{p.desc}</p>
-                  <div className="flex flex-wrap gap-2 mt-auto pt-2">
+                  <p style={{ fontSize: 13, color: C.sub, lineHeight: 1.6 }}>{p.desc}</p>
+                  <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
                     {p.stack.map((s) => (
-                      <span key={s} className="px-2.5 py-1 rounded-md" style={{ background: C.bg, border: `1px solid ${C.border}`, fontSize: 11.5, color: C.cyan }}>
+                      <span key={s} className="px-2 py-0.5 rounded-md" style={{ background: C.bg, border: `1px solid ${C.border}`, fontSize: 11, color: C.cyan }}>
                         {s}
                       </span>
                     ))}
@@ -810,10 +820,10 @@ export default function Portfolio() {
           <div className="text-center">
             <SectionLabel>Get in touch</SectionLabel>
             <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(28px,5vw,42px)" }}>
-              Let's Build Something <GradientText>Great Together</GradientText>
+              Let's Connect & <GradientText>Build Together</GradientText>
             </h2>
             <p style={{ color: C.sub, fontSize: 15, marginTop: 14, maxWidth: 550, margin: "14px auto 0" }}>
-              Whether you have a project idea, job opportunity, or just want to connect — feel free to send a message!
+              Open to full-stack engineering roles in Bengaluru & remote opportunities. Feel free to reach out!
             </p>
           </div>
 
@@ -871,7 +881,7 @@ export default function Portfolio() {
                 <div className="p-6 rounded-xl text-center flex flex-col items-center gap-3" style={{ background: `${C.violet}20`, border: `1px solid ${C.violet}44` }}>
                   <CheckCircle2 size={36} color={C.cyan} />
                   <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 16 }}>Message Prepared!</p>
-                  <p style={{ fontSize: 13, color: C.sub }}>Your email application has opened. You can hit send to complete the message.</p>
+                  <p style={{ fontSize: 13, color: C.sub }}>Your email app has opened. You can click send to deliver your message.</p>
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
@@ -905,7 +915,7 @@ export default function Portfolio() {
                     <label style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>SUBJECT / PROJECT TYPE</label>
                     <input
                       type="text"
-                      placeholder="Web App Project / Job Inquiry"
+                      placeholder="Job Opportunity / Web Project"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400"
@@ -918,7 +928,7 @@ export default function Portfolio() {
                     <textarea
                       required
                       rows={4}
-                      placeholder="Hi Nilesh, I'd like to discuss a project regarding..."
+                      placeholder="Hi Nilesh, I'd like to discuss an opportunity regarding..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400 resize-none"
