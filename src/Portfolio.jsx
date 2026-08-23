@@ -245,7 +245,7 @@ export default function Portfolio() {
     localStorage.setItem("portfolio_theme", isDark ? "dark" : "light");
   }, [isDark]);
 
-  // Dynamic Theme Colors
+  // Premium Dynamic Theme Tokens
   const C = isDark
     ? {
         bg: "#0A0E17",
@@ -256,7 +256,10 @@ export default function Portfolio() {
         sub: "#8B96A8",
         violet: "#7C6CF2",
         cyan: "#3FD9E8",
+        btnText: "#050810",
         gradient: "linear-gradient(135deg, #7C6CF2 0%, #3FD9E8 100%)",
+        cardShadow: "0 10px 30px -15px rgba(0, 0, 0, 0.5)",
+        chipBg: "#0A0E17",
       }
     : {
         bg: "#F8FAFC",
@@ -264,10 +267,13 @@ export default function Portfolio() {
         card: "#FFFFFF",
         border: "#E2E8F0",
         text: "#0F172A",
-        sub: "#64748B",
-        violet: "#6366F1",
+        sub: "#475569",
+        violet: "#4F46E5",
         cyan: "#0284C7",
-        gradient: "linear-gradient(135deg, #6366F1 0%, #0284C7 100%)",
+        btnText: "#FFFFFF",
+        gradient: "linear-gradient(135deg, #4F46E5 0%, #0284C7 100%)",
+        cardShadow: "0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)",
+        chipBg: "#F1F5F9",
       };
 
   const ids = ["about", "skills", "services", "experience", "projects", "education", "contact"];
@@ -332,8 +338,8 @@ export default function Portfolio() {
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         section { scroll-margin-top: 90px; }
-        ::selection { background: ${C.violet}55; }
-        .glow { position: relative; }
+        ::selection { background: ${C.violet}33; }
+        .glow { position: relative; transition: all 0.3s ease; }
         .glow::before {
           content: '';
           position: absolute;
@@ -349,6 +355,7 @@ export default function Portfolio() {
           pointer-events: none;
         }
         .glow:hover::before { opacity: 1; }
+        .glow:hover { transform: translateY(-3px); }
         .navlink { position: relative; }
         .navlink::after {
           content: '';
@@ -360,7 +367,7 @@ export default function Portfolio() {
         }
         .navlink.active::after, .navlink:hover::after { width: 100%; }
         .btn-primary { transition: transform .2s ease, box-shadow .2s ease; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px ${C.violet}88; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px ${isDark ? C.violet + "88" : "rgba(79, 70, 229, 0.35)"}; }
         @keyframes float { 0%,100%{ transform: translateY(0px);} 50%{ transform: translateY(-14px);} }
         .floaty { animation: float 5s ease-in-out infinite; }
         @keyframes spin-slow { to { transform: rotate(360deg); } }
@@ -372,7 +379,13 @@ export default function Portfolio() {
       {/* NAVBAR */}
       <header
         className="fixed top-0 left-0 right-0 z-50"
-        style={{ background: isDark ? `${C.bg}CC` : "rgba(248, 250, 252, 0.85)", backdropFilter: "blur(10px)", borderBottom: `1px solid ${C.border}`, transition: "all 0.3s ease" }}
+        style={{
+          background: isDark ? `${C.bg}CC` : "rgba(255, 255, 255, 0.88)",
+          backdropFilter: "blur(12px)",
+          borderBottom: `1px solid ${C.border}`,
+          boxShadow: isDark ? "none" : "0 1px 10px rgba(0,0,0,0.03)",
+          transition: "all 0.3s ease"
+        }}
       >
         <div className="max-w-6xl mx-auto flex items-center justify-between px-5 md:px-8 py-4">
           <button onClick={() => goTo("about")} style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 20 }}>
@@ -400,10 +413,11 @@ export default function Portfolio() {
               style={{
                 background: C.card,
                 border: `1px solid ${C.border}`,
-                color: isDark ? C.cyan : "#F59E0B",
+                color: isDark ? C.cyan : "#D97706",
+                boxShadow: C.cardShadow,
                 cursor: "pointer"
               }}
-              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              title={isDark ? "Switch to Professional Light Mode" : "Switch to Dark Mode"}
             >
               {isDark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
@@ -413,8 +427,14 @@ export default function Portfolio() {
               download="Nilesh_Sanpada_Resume.pdf"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full"
-              style={{ border: `1px solid ${C.violet}66`, background: `${C.violet}15`, fontSize: 13, fontWeight: 600, color: C.cyan }}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full hover:opacity-90 transition-opacity"
+              style={{
+                border: `1px solid ${isDark ? C.violet + "66" : C.violet + "44"}`,
+                background: isDark ? `${C.violet}15` : `${C.violet}10`,
+                fontSize: 13,
+                fontWeight: 600,
+                color: isDark ? C.cyan : C.violet
+              }}
             >
               <FileText size={15} /> Resume
             </a>
@@ -422,7 +442,7 @@ export default function Portfolio() {
             <button
               onClick={() => goTo("contact")}
               className="btn-primary px-4 py-2 rounded-full"
-              style={{ background: C.gradient, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 13, color: "#050810" }}
+              style={{ background: C.gradient, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 13, color: C.btnText }}
             >
               Let's talk
             </button>
@@ -436,7 +456,7 @@ export default function Portfolio() {
               style={{
                 background: C.card,
                 border: `1px solid ${C.border}`,
-                color: isDark ? C.cyan : "#F59E0B",
+                color: isDark ? C.cyan : "#D97706",
               }}
             >
               {isDark ? <Sun size={18} /> : <Moon size={18} />}
@@ -449,7 +469,7 @@ export default function Portfolio() {
         </div>
 
         {menuOpen && (
-          <div className="md:hidden flex flex-col gap-1 px-5 pb-4" style={{ borderTop: `1px solid ${C.border}` }}>
+          <div className="md:hidden flex flex-col gap-1 px-5 pb-4" style={{ background: C.card, borderTop: `1px solid ${C.border}` }}>
             {ids.map((id, i) => (
               <button key={id} onClick={() => goTo(id)} className="text-left py-2" style={{ fontFamily: FONT_BODY, fontSize: 15, color: C.text }}>
                 {NAV[i]}
@@ -461,7 +481,7 @@ export default function Portfolio() {
               target="_blank"
               rel="noreferrer"
               className="mt-2 flex items-center justify-center gap-2 py-2.5 rounded-xl text-center"
-              style={{ background: C.gradient, color: "#050810", fontWeight: 700, fontSize: 14 }}
+              style={{ background: C.gradient, color: C.btnText, fontWeight: 700, fontSize: 14 }}
             >
               <Download size={16} /> Download Resume
             </a>
@@ -473,7 +493,7 @@ export default function Portfolio() {
       <section id="about" className="relative overflow-hidden">
         <div
           className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full spin-slow"
-          style={{ background: C.gradient, filter: "blur(120px)", opacity: isDark ? 0.28 : 0.18 }}
+          style={{ background: C.gradient, filter: "blur(120px)", opacity: isDark ? 0.28 : 0.12 }}
         />
         <div className="max-w-6xl mx-auto px-5 md:px-8 pt-36 pb-20 grid md:grid-cols-2 gap-12 items-center relative">
           <div>
@@ -498,15 +518,23 @@ export default function Portfolio() {
                 download="Nilesh_Sanpada_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="btn-primary flex items-center gap-2.5 px-6 py-3.5 rounded-full shadow-lg"
-                style={{ background: C.gradient, color: "#050810", fontFamily: FONT_BODY, fontWeight: 700, fontSize: 14 }}
+                className="btn-primary flex items-center gap-2.5 px-6 py-3.5 rounded-full shadow-md"
+                style={{ background: C.gradient, color: C.btnText, fontFamily: FONT_BODY, fontWeight: 700, fontSize: 14 }}
               >
                 <Download size={17} /> Download Resume
               </a>
               <button
                 onClick={() => goTo("projects")}
                 className="flex items-center gap-2 px-6 py-3.5 rounded-full hover:border-indigo-400 transition-colors"
-                style={{ border: `1px solid ${C.border}`, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 14, color: C.text, background: `${C.card}88` }}
+                style={{
+                  border: `1px solid ${C.border}`,
+                  fontFamily: FONT_BODY,
+                  fontWeight: 600,
+                  fontSize: 14,
+                  color: C.text,
+                  background: C.card,
+                  boxShadow: C.cardShadow,
+                }}
               >
                 View Projects <ArrowRight size={16} color={C.cyan} />
               </button>
@@ -522,8 +550,11 @@ export default function Portfolio() {
           <div className="flex justify-center">
             <div className="relative floaty">
               <div
-                className="w-64 h-64 md:w-80 md:h-80 rounded-full flex items-center justify-center"
-                style={{ background: C.gradient, boxShadow: isDark ? `0 40px 90px -20px ${C.violet}66` : "0 20px 50px -10px rgba(99, 102, 241, 0.25)" }}
+                className="w-64 h-64 md:w-80 md:h-80 rounded-full flex items-center justify-center transition-shadow"
+                style={{
+                  background: C.gradient,
+                  boxShadow: isDark ? `0 40px 90px -20px ${C.violet}66` : "0 25px 60px -15px rgba(79, 70, 229, 0.25)"
+                }}
               >
                 <div
                   className="w-[94%] h-[94%] rounded-full overflow-hidden"
@@ -545,7 +576,7 @@ export default function Portfolio() {
               {/* Profile Photo Sub-Badge */}
               <div
                 className="absolute -bottom-2 -left-4 px-4 py-2.5 rounded-xl flex items-center gap-2.5 shadow-xl"
-                style={{ background: C.card, border: `1px solid ${C.border}` }}
+                style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}
               >
                 <span className="relative flex h-3 w-3">
                   <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -563,7 +594,7 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto px-5 md:px-8 pb-20">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {STATS.map((s) => (
-              <div key={s.label} className="rounded-xl p-5 text-center" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+              <div key={s.label} className="rounded-xl p-5 text-center transition-all" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
                 <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 24 }}>
                   <GradientText>{s.value}</GradientText>
                 </p>
@@ -583,7 +614,7 @@ export default function Portfolio() {
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
             {SKILLS.map((g) => (
-              <div key={g.group} className="glow rounded-2xl p-5" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+              <div key={g.group} className="glow rounded-2xl p-5" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
                 <div className="flex items-center gap-2 mb-3">
                   <Code2 size={16} color={C.cyan} />
                   <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 15 }}>{g.group}</h3>
@@ -593,7 +624,13 @@ export default function Portfolio() {
                     <span
                       key={it}
                       className="px-2.5 py-1 rounded-md"
-                      style={{ background: C.bg, border: `1px solid ${C.border}`, fontSize: 12, color: C.sub }}
+                      style={{
+                        background: C.chipBg,
+                        border: `1px solid ${C.border}`,
+                        fontSize: 12,
+                        color: isDark ? C.sub : "#334155",
+                        fontWeight: 500
+                      }}
                     >
                       {it}
                     </span>
@@ -620,9 +657,9 @@ export default function Portfolio() {
             {SERVICES.map((srv) => {
               const IconComp = srv.icon;
               return (
-                <div key={srv.title} className="glow rounded-2xl p-6 md:p-8 flex flex-col justify-between" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+                <div key={srv.title} className="glow rounded-2xl p-6 md:p-8 flex flex-col justify-between" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
                   <div>
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: `${C.violet}20`, border: `1px solid ${C.violet}44` }}>
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: `${C.violet}15`, border: `1px solid ${C.violet}33` }}>
                       <IconComp size={24} color={C.cyan} />
                     </div>
                     <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 19 }}>{srv.title}</h3>
@@ -662,17 +699,17 @@ export default function Portfolio() {
 
           <div className="mt-10 flex flex-col gap-6">
             {EXPERIENCE.map((job) => (
-              <div key={job.role} className="glow rounded-2xl p-6 md:p-8" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+              <div key={job.role} className="glow rounded-2xl p-6 md:p-8" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
                 <div className="flex items-start gap-4">
                   <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: C.gradient }}>
-                    <Briefcase size={20} color="#050810" />
+                    <Briefcase size={20} color={C.btnText} />
                   </div>
                   <div className="flex-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 18 }}>{job.role}</h3>
                       <span style={{ fontSize: 12.5, color: C.sub }}>{job.period}</span>
                     </div>
-                    <p style={{ color: C.cyan, fontSize: 14, marginTop: 2 }}>{job.org}</p>
+                    <p style={{ color: C.cyan, fontSize: 14, marginTop: 2, fontWeight: 600 }}>{job.org}</p>
                     <ul className="mt-4 flex flex-col gap-2">
                       {job.bullets.map((b) => (
                         <li key={b} className="flex gap-2" style={{ fontSize: 14, color: C.sub, lineHeight: 1.7 }}>
@@ -702,6 +739,7 @@ export default function Portfolio() {
               style={{
                 background: C.card,
                 border: `1px solid ${C.border}`,
+                boxShadow: C.cardShadow,
                 position: "relative",
               }}
             >
@@ -711,8 +749,8 @@ export default function Portfolio() {
                   <span
                     className="px-3 py-1 rounded-full"
                     style={{
-                      background: `${C.violet}22`,
-                      border: `1px solid ${C.violet}55`,
+                      background: isDark ? `${C.violet}22` : `${C.violet}15`,
+                      border: `1px solid ${C.violet}44`,
                       fontSize: 11,
                       fontWeight: 700,
                       letterSpacing: 1.5,
@@ -734,7 +772,7 @@ export default function Portfolio() {
                       target="_blank"
                       rel="noreferrer"
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg flex-shrink-0"
-                      style={{ background: C.bg, border: `1px solid ${C.border}`, fontSize: 12, fontWeight: 600, color: C.sub }}
+                      style={{ background: C.chipBg, border: `1px solid ${C.border}`, fontSize: 12, fontWeight: 600, color: C.sub }}
                     >
                       <Github size={14} /> Code
                     </a>
@@ -744,7 +782,7 @@ export default function Portfolio() {
                       rel="noreferrer"
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg flex-shrink-0"
                       style={{
-                        background: C.bg,
+                        background: C.chipBg,
                         border: `1px solid ${C.cyan}44`,
                         fontSize: 12,
                         fontWeight: 600,
@@ -767,7 +805,7 @@ export default function Portfolio() {
                       <div
                         key={h}
                         className="flex items-start gap-2.5 px-4 py-3 rounded-xl"
-                        style={{ background: C.bg, border: `1px solid ${C.border}` }}
+                        style={{ background: C.chipBg, border: `1px solid ${C.border}` }}
                       >
                         <span style={{ color: C.cyan, marginTop: 2, flexShrink: 0 }}>✓</span>
                         <span style={{ fontSize: 13, color: C.text, lineHeight: 1.5 }}>{h}</span>
@@ -783,7 +821,7 @@ export default function Portfolio() {
                       key={s}
                       className="px-3 py-1.5 rounded-lg"
                       style={{
-                        background: `${C.violet}15`,
+                        background: isDark ? `${C.violet}15` : `${C.violet}10`,
                         border: `1px solid ${C.violet}33`,
                         fontSize: 12,
                         fontWeight: 500,
@@ -801,13 +839,13 @@ export default function Portfolio() {
           {/* Other Projects */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
             {PROJECTS.filter((p) => !p.featured).map((p) => (
-              <div key={p.name} className="glow rounded-2xl overflow-hidden flex flex-col" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-                <div className="h-28 relative" style={{ background: C.gradient, opacity: 0.85 }}>
+              <div key={p.name} className="glow rounded-2xl overflow-hidden flex flex-col" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
+                <div className="h-28 relative" style={{ background: C.gradient, opacity: 0.9 }}>
                   <div
                     className="absolute inset-0 flex items-center justify-center"
-                    style={{ background: "rgba(0,0,0,0.2)" }}
+                    style={{ background: "rgba(0,0,0,0.15)" }}
                   >
-                    <Code2 size={32} color="rgba(255,255,255,0.7)" />
+                    <Code2 size={32} color="#FFFFFF" />
                   </div>
                 </div>
                 <div className="p-6 flex flex-col gap-3 flex-1">
@@ -818,7 +856,7 @@ export default function Portfolio() {
                   <p style={{ fontSize: 13, color: C.sub, lineHeight: 1.6 }}>{p.desc}</p>
                   <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
                     {p.stack.map((s) => (
-                      <span key={s} className="px-2 py-0.5 rounded-md" style={{ background: C.bg, border: `1px solid ${C.border}`, fontSize: 11, color: C.cyan }}>
+                      <span key={s} className="px-2 py-0.5 rounded-md" style={{ background: C.chipBg, border: `1px solid ${C.border}`, fontSize: 11, color: C.cyan }}>
                         {s}
                       </span>
                     ))}
@@ -839,14 +877,14 @@ export default function Portfolio() {
           <div className="grid md:grid-cols-2 gap-8 mt-10">
             <div className="flex flex-col gap-5">
               {EDUCATION.map((e) => (
-                <div key={e.degree} className="glow rounded-2xl p-5 flex gap-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+                <div key={e.degree} className="glow rounded-2xl p-5 flex gap-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
                   <GraduationCap size={20} color={C.violet} className="flex-shrink-0 mt-1" />
                   <div>
                     <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 14.5 }}>{e.degree}</h3>
                     <p style={{ fontSize: 13, color: C.sub, marginTop: 3 }}>{e.school}</p>
                     <div className="flex justify-between mt-2">
                       <span style={{ fontSize: 12, color: C.sub }}>{e.period}</span>
-                      <span style={{ fontSize: 12, color: C.cyan }}>{e.score}</span>
+                      <span style={{ fontSize: 12, color: C.cyan, fontWeight: 600 }}>{e.score}</span>
                     </div>
                   </div>
                 </div>
@@ -855,18 +893,18 @@ export default function Portfolio() {
 
             <div className="flex flex-col gap-5">
               {CERTS.map((c) => (
-                <div key={c.name} className="glow rounded-2xl p-5 flex gap-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+                <div key={c.name} className="glow rounded-2xl p-5 flex gap-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
                   <Award size={20} color={C.cyan} className="flex-shrink-0 mt-1" />
                   <div>
                     <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 14.5 }}>{c.name}</h3>
-                    <p style={{ fontSize: 13, color: C.violet, marginTop: 3 }}>{c.issuer}</p>
+                    <p style={{ fontSize: 13, color: C.violet, marginTop: 3, fontWeight: 600 }}>{c.issuer}</p>
                     <p style={{ fontSize: 13, color: C.sub, marginTop: 6, lineHeight: 1.6 }}>{c.detail}</p>
                   </div>
                 </div>
               ))}
-              <div className="rounded-2xl p-5" style={{ background: C.gradient }}>
-                <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 14.5, color: "#050810" }}>Outside of Code</p>
-                <p style={{ fontSize: 13, color: "#050810CC", marginTop: 4 }}>Cricket enthusiast & competitive problem solving</p>
+              <div className="rounded-2xl p-5" style={{ background: C.gradient, boxShadow: C.cardShadow }}>
+                <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 14.5, color: C.btnText }}>Outside of Code</p>
+                <p style={{ fontSize: 13, color: isDark ? "#050810CC" : "#FFFFFFEE", marginTop: 4 }}>Cricket enthusiast & competitive problem solving</p>
               </div>
             </div>
           </div>
@@ -889,8 +927,8 @@ export default function Portfolio() {
           <div className="grid md:grid-cols-5 gap-8 mt-12">
             {/* Direct Contacts Info */}
             <div className="md:col-span-2 flex flex-col gap-4">
-              <a href={`mailto:${PROFILE.email}`} className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}20` }}>
+              <a href={`mailto:${PROFILE.email}`} className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}15` }}>
                   <Mail size={18} color={C.violet} />
                 </div>
                 <div>
@@ -899,8 +937,8 @@ export default function Portfolio() {
                 </div>
               </a>
 
-              <a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`} className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}20` }}>
+              <a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`} className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}15` }}>
                   <Phone size={18} color={C.cyan} />
                 </div>
                 <div>
@@ -909,8 +947,8 @@ export default function Portfolio() {
                 </div>
               </a>
 
-              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}20` }}>
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}15` }}>
                   <Linkedin size={18} color={C.violet} />
                 </div>
                 <div>
@@ -919,8 +957,8 @@ export default function Portfolio() {
                 </div>
               </a>
 
-              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}20` }}>
+              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}15` }}>
                   <Github size={18} color={C.cyan} />
                 </div>
                 <div>
@@ -931,13 +969,13 @@ export default function Portfolio() {
             </div>
 
             {/* Interactive Form */}
-            <div className="md:col-span-3 glow rounded-2xl p-6 md:p-8" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+            <div className="md:col-span-3 glow rounded-2xl p-6 md:p-8" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
               <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 18, marginBottom: 16 }}>
                 Send a Direct Message
               </h3>
               
               {formSubmitted ? (
-                <div className="p-6 rounded-xl text-center flex flex-col items-center gap-3" style={{ background: `${C.violet}20`, border: `1px solid ${C.violet}44` }}>
+                <div className="p-6 rounded-xl text-center flex flex-col items-center gap-3" style={{ background: `${C.violet}15`, border: `1px solid ${C.violet}33` }}>
                   <CheckCircle2 size={36} color={C.cyan} />
                   <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 16 }}>Message Prepared!</p>
                   <p style={{ fontSize: 13, color: C.sub }}>Your email app has opened. You can click send to deliver your message.</p>
@@ -952,8 +990,8 @@ export default function Portfolio() {
                       placeholder="John Doe"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400"
-                      style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
+                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-500"
+                      style={{ background: C.chipBg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
                     />
                   </div>
 
@@ -965,8 +1003,8 @@ export default function Portfolio() {
                       placeholder="john@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400"
-                      style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
+                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-500"
+                      style={{ background: C.chipBg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
                     />
                   </div>
 
@@ -977,8 +1015,8 @@ export default function Portfolio() {
                       placeholder="Job Opportunity / Web Project"
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400"
-                      style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
+                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-500"
+                      style={{ background: C.chipBg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
                     />
                   </div>
 
@@ -990,15 +1028,15 @@ export default function Portfolio() {
                       placeholder="Hi Nilesh, I'd like to discuss an opportunity regarding..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400 resize-none"
-                      style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
+                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-500 resize-none"
+                      style={{ background: C.chipBg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="btn-primary flex items-center justify-center gap-2 w-full py-3.5 rounded-xl mt-2 font-bold text-sm"
-                    style={{ background: C.gradient, color: "#050810" }}
+                    className="btn-primary flex items-center justify-center gap-2 w-full py-3.5 rounded-xl mt-2 font-bold text-sm shadow-md"
+                    style={{ background: C.gradient, color: C.btnText }}
                   >
                     <Send size={16} /> Send Message
                   </button>
