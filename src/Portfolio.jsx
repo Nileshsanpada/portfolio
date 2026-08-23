@@ -15,6 +15,13 @@ import {
   Code2,
   Award,
   MapPin,
+  FileText,
+  Layers,
+  Send,
+  Sparkles,
+  CheckCircle2,
+  Globe,
+  Zap,
 } from "lucide-react";
 
 /* ------------------------------ design tokens ------------------------------ */
@@ -34,33 +41,19 @@ const FONT_DISPLAY = '"Poppins", ui-sans-serif, system-ui, sans-serif';
 const FONT_BODY = '"Inter", ui-sans-serif, system-ui, sans-serif';
 
 /* ---------------------------------- data ------------------------------------ */
-// const PROFILE = {
-//   name: "Nilesh Sanpada",
-//   role: "Full Stack Developer",
-//   tagline: "I build fast, full-stack products with the MERN stack & Spring Boot.",
-//   bio: "CS undergrad from Medi-Caps University who enjoys turning ideas into shipped, working software — clean React front-ends backed by solid Node.js and Spring Boot APIs.",
-//   location: "Indore, Madhya Pradesh, India",
-//   email: "nilesh.sanpada1611@gmail.com",
-//   phone: "+91 8827256350",
-//   github: "https://github.com/Nileshsanpada",
-//   linkedin: "https://linkedin.com/in/nilesh-sanpada",
-// };
-
 const PROFILE = {
   name: "Nilesh Sanpada",
   role: "Full Stack Java Developer",
-
   tagline:
     "Building scalable full-stack web applications using Java, Spring Boot, React.js, and modern web technologies.",
-
   bio:
-    "Computer Science graduate passionate about developing high-performance web applications. Skilled in Java, Spring Boot, React.js, Node.js, MySQL, and MongoDB with hands-on experience building full-stack projects. Currently seeking opportunities as a Full Stack Java Developer.",
-
+    "Computer Science graduate passionate about developing high-performance web applications. Skilled in Java, Spring Boot, React.js, Node.js, MySQL, and MongoDB with hands-on experience building production-ready projects. Available for full-time roles & freelance projects.",
   location: "Indore, Madhya Pradesh, India",
   email: "nilesh.sanpada1611@gmail.com",
   phone: "+91 8827256350",
   github: "https://github.com/Nileshsanpada",
   linkedin: "https://linkedin.com/in/nilesh-sanpada",
+  resumeUrl: "/resume.pdf",
 };
 
 const STATS = [
@@ -70,7 +63,7 @@ const STATS = [
   { label: "Certifications", value: "1" },
 ];
 
-const NAV = ["About", "Skills", "Experience", "Projects", "Education", "Contact"];
+const NAV = ["About", "Skills", "Services", "Experience", "Projects", "Education", "Contact"];
 
 const SKILLS = [
   {
@@ -124,6 +117,33 @@ const SKILLS = [
   },
 ];
 
+const SERVICES = [
+  {
+    title: "Full-Stack Web Applications",
+    desc: "Custom end-to-end web applications built with Spring Boot, React.js, and modern databases tailored for high performance and scalability.",
+    icon: Globe,
+    features: ["Modern React Frontend", "Spring Boot / Node Backend", "Relational & NoSQL Databases"],
+  },
+  {
+    title: "Custom Admin Portals & Dashboards",
+    desc: "Enterprise-grade dashboards with role-based access control (RBAC), real-time data tracking, automated workflows, and reporting.",
+    icon: Layers,
+    features: ["JWT Authentication", "Role Isolation & Security", "Data Visualization & Export"],
+  },
+  {
+    title: "RESTful APIs & Backend Services",
+    desc: "Secure, optimized RESTful microservices and APIs designed with clean architecture, database migrations, and comprehensive integration testing.",
+    icon: Zap,
+    features: ["Spring Security & JWT", "Database Schema Optimization", "Postman API Documentation"],
+  },
+  {
+    title: "Frontend UI/UX Optimization",
+    desc: "Transforming design ideas into responsive, pixel-perfect, and ultra-fast user interfaces using React and modern CSS frameworks.",
+    icon: Sparkles,
+    features: ["Mobile-Responsive Layouts", "Tailwind CSS & Material UI", "SEO & Performance Tuning"],
+  },
+];
+
 const EXPERIENCE = [
   {
     role: "MERN Stack Trainee",
@@ -152,19 +172,22 @@ const PROJECTS = [
       "16-table relational DB with Flyway migrations",
     ],
     link: "https://school-management-system-n8pj.vercel.app/login",
+    githubLink: "https://github.com/Nileshsanpada",
     featured: true,
   },
   {
     name: "Opportunex — Job Portal",
-    desc: "A job portal that bridges students seeking opportunities with recruiters, with a responsive React frontend and a scalable Node/Express backend.",
-    stack: ["MongoDB", "Express.js", "React", "Node.js"],
+    desc: "A job portal that bridges students seeking opportunities with recruiters, featuring a responsive React frontend, applicant management, and a scalable Node/Express backend.",
+    stack: ["MongoDB", "Express.js", "React", "Node.js", "JWT"],
     link: "https://github.com/Nileshsanpada",
+    githubLink: "https://github.com/Nileshsanpada",
   },
   {
     name: "Full Stack E-Commerce App",
-    desc: "Production-style e-commerce app with auth, product browsing, cart, checkout, secure payments, and order management.",
+    desc: "Production-style e-commerce application with authentication, product catalog filtering, cart state management, checkout flow, and order management.",
     stack: ["Spring Boot", "React.js", "MySQL", "Material UI", "Tailwind CSS"],
     link: "https://github.com/Nileshsanpada",
+    githubLink: "https://github.com/Nileshsanpada",
   },
 ];
 
@@ -242,13 +265,30 @@ const SectionLabel = ({ children }) => (
 
 /* ----------------------------------- app ------------------------------------- */
 export default function Portfolio() {
-  const ids = ["about", "skills", "experience", "projects", "education", "contact"];
+  const ids = ["about", "skills", "services", "experience", "projects", "education", "contact"];
   const active = useScrollSpy(ids);
   const [menuOpen, setMenuOpen] = useState(false);
+  
+  // Contact form state
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [formSubmitted, setFormSubmitted] = useState(false);
 
   const goTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     setMenuOpen(false);
+  };
+
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+    
+    // Open mailto fallback
+    const mailtoUri = `mailto:${PROFILE.email}?subject=${encodeURIComponent(formData.subject || "Project Inquiry from Portfolio")}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+    window.location.href = mailtoUri;
+    
+    setFormSubmitted(true);
+    setTimeout(() => setFormSubmitted(false), 5000);
+    setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
   return (
@@ -291,6 +331,8 @@ export default function Portfolio() {
         .floaty { animation: float 5s ease-in-out infinite; }
         @keyframes spin-slow { to { transform: rotate(360deg); } }
         .spin-slow { animation: spin-slow 22s linear infinite; }
+        @keyframes pulse-ring { 0% { transform: scale(0.95); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 0.4; } 100% { transform: scale(0.95); opacity: 0.8; } }
+        .pulse-dot { animation: pulse-ring 2s infinite ease-in-out; }
       `}</style>
 
       {/* NAVBAR */}
@@ -302,21 +344,29 @@ export default function Portfolio() {
           <button onClick={() => goTo("about")} style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 20 }}>
             NS<GradientText>.</GradientText>
           </button>
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-7">
             {ids.map((id, i) => (
               <button
                 key={id}
                 onClick={() => goTo(id)}
                 className={`navlink ${active === id ? "active" : ""}`}
-                style={{ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 500, color: active === id ? C.text : C.sub }}
+                style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 500, color: active === id ? C.text : C.sub }}
               >
                 {NAV[i]}
               </button>
             ))}
           </nav>
           <div className="hidden md:flex items-center gap-3">
-            <a href={PROFILE.github} target="_blank" rel="noreferrer"><Github size={18} color={C.sub} /></a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18} color={C.sub} /></a>
+            <a
+              href={PROFILE.resumeUrl}
+              download="Nilesh_Sanpada_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full"
+              style={{ border: `1px solid ${C.violet}66`, background: `${C.violet}15`, fontSize: 13, fontWeight: 600, color: C.cyan }}
+            >
+              <FileText size={15} /> Resume
+            </a>
             <button
               onClick={() => goTo("contact")}
               className="btn-primary px-4 py-2 rounded-full"
@@ -336,6 +386,16 @@ export default function Portfolio() {
                 {NAV[i]}
               </button>
             ))}
+            <a
+              href={PROFILE.resumeUrl}
+              download="Nilesh_Sanpada_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 flex items-center justify-center gap-2 py-2.5 rounded-xl text-center"
+              style={{ background: C.gradient, color: "#050810", fontWeight: 700, fontSize: 14 }}
+            >
+              <Download size={16} /> Download Resume
+            </a>
           </div>
         )}
       </header>
@@ -359,28 +419,34 @@ export default function Portfolio() {
               {PROFILE.bio}
             </p>
             <div className="flex items-center gap-2 mt-4" style={{ color: C.sub, fontSize: 13.5 }}>
-              <MapPin size={14} /> {PROFILE.location}
+              <MapPin size={14} color={C.cyan} /> {PROFILE.location}
             </div>
+            
+            {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4 mt-8">
-              <button
-                onClick={() => goTo("contact")}
-                className="btn-primary flex items-center gap-2 px-6 py-3 rounded-full"
+              <a
+                href={PROFILE.resumeUrl}
+                download="Nilesh_Sanpada_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary flex items-center gap-2.5 px-6 py-3.5 rounded-full"
                 style={{ background: C.gradient, color: "#050810", fontFamily: FONT_BODY, fontWeight: 700, fontSize: 14 }}
               >
-                Contact Me <ArrowRight size={16} />
-              </button>
+                <Download size={17} /> Download Resume
+              </a>
               <button
                 onClick={() => goTo("projects")}
-                className="flex items-center gap-2 px-6 py-3 rounded-full"
-                style={{ border: `1px solid ${C.border}`, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 14, color: C.text }}
+                className="flex items-center gap-2 px-6 py-3.5 rounded-full hover:border-indigo-400 transition-colors"
+                style={{ border: `1px solid ${C.border}`, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 14, color: C.text, background: `${C.card}88` }}
               >
-                <Download size={16} /> View Work
+                View Work <ArrowRight size={16} color={C.cyan} />
               </button>
             </div>
+
             <div className="flex items-center gap-5 mt-8">
-              <a href={PROFILE.github} target="_blank" rel="noreferrer"><Github size={20} color={C.sub} /></a>
-              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><Linkedin size={20} color={C.sub} /></a>
-              <a href={`mailto:${PROFILE.email}`}><Mail size={20} color={C.sub} /></a>
+              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity"><Github size={20} color={C.sub} /></a>
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity"><Linkedin size={20} color={C.sub} /></a>
+              <a href={`mailto:${PROFILE.email}`} className="hover:opacity-80 transition-opacity"><Mail size={20} color={C.sub} /></a>
             </div>
           </div>
 
@@ -406,11 +472,19 @@ export default function Portfolio() {
                   />
                 </div>
               </div>
+              
+              {/* Floating Status Badge */}
               <div
-                className="absolute -bottom-3 -left-6 px-4 py-2 rounded-xl"
+                className="absolute -bottom-2 -left-4 px-4 py-2.5 rounded-xl flex items-center gap-2.5 shadow-xl"
                 style={{ background: C.card, border: `1px solid ${C.border}` }}
               >
-                <span style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: C.sub }}></span>
+                <span className="relative flex h-3 w-3">
+                  <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <span style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: C.text }}>
+                  Available for Hire & Freelancing
+                </span>
               </div>
             </div>
           </div>
@@ -462,8 +536,57 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* SERVICES (FOR FREELANCING & CLIENTS) */}
+      <section id="services" className="py-20">
+        <div className="max-w-6xl mx-auto px-5 md:px-8">
+          <SectionLabel>Services I Offer</SectionLabel>
+          <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(26px,4vw,36px)" }}>
+            How I Can Help Your Business
+          </h2>
+          <p style={{ color: C.sub, fontSize: 15, marginTop: 8, maxWidth: 600 }}>
+            Building custom software solutions, scalable backends, and modern web applications for startups & clients.
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-6 mt-10">
+            {SERVICES.map((srv) => {
+              const IconComp = srv.icon;
+              return (
+                <div key={srv.title} className="glow rounded-2xl p-6 md:p-8 flex flex-col justify-between" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+                  <div>
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style={{ background: `${C.violet}20`, border: `1px solid ${C.violet}44` }}>
+                      <IconComp size={24} color={C.cyan} />
+                    </div>
+                    <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 19 }}>{srv.title}</h3>
+                    <p style={{ fontSize: 14, color: C.sub, marginTop: 10, lineHeight: 1.7 }}>{srv.desc}</p>
+                    
+                    <ul className="mt-5 flex flex-col gap-2">
+                      {srv.features.map((feat) => (
+                        <li key={feat} className="flex items-center gap-2.5" style={{ fontSize: 13, color: C.text }}>
+                          <CheckCircle2 size={15} color={C.violet} className="flex-shrink-0" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-8 pt-4" style={{ borderTop: `1px solid ${C.border}` }}>
+                    <button
+                      onClick={() => goTo("contact")}
+                      className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider hover:opacity-80 transition-opacity"
+                      style={{ color: C.cyan }}
+                    >
+                      Discuss Project <ArrowRight size={14} />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* EXPERIENCE */}
-      <section id="experience" className="py-20">
+      <section id="experience" className="py-20" style={{ background: C.bgAlt }}>
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <SectionLabel>Where I've worked</SectionLabel>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(26px,4vw,36px)" }}>Experience</h2>
@@ -497,7 +620,7 @@ export default function Portfolio() {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="py-20" style={{ background: C.bgAlt }}>
+      <section id="projects" className="py-20">
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <SectionLabel>What I've built</SectionLabel>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(26px,4vw,36px)" }}>Projects</h2>
@@ -513,7 +636,6 @@ export default function Portfolio() {
                 position: "relative",
               }}
             >
-              {/* Gradient accent bar */}
               <div style={{ height: 4, background: C.gradient }} />
               <div className="p-6 md:p-8">
                 <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -533,25 +655,36 @@ export default function Portfolio() {
                   </span>
                 </div>
 
-                <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: "clamp(18px,3vw,24px)" }}>
                     <GradientText>{p.name}</GradientText>
                   </h3>
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg flex-shrink-0"
-                    style={{
-                      background: C.bg,
-                      border: `1px solid ${C.border}`,
-                      fontSize: 12,
-                      fontWeight: 600,
-                      color: C.cyan,
-                    }}
-                  >
-                    <ExternalLink size={13} /> View
-                  </a>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={p.githubLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg flex-shrink-0"
+                      style={{ background: C.bg, border: `1px solid ${C.border}`, fontSize: 12, fontWeight: 600, color: C.sub }}
+                    >
+                      <Github size={14} /> Code
+                    </a>
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg flex-shrink-0"
+                      style={{
+                        background: C.bg,
+                        border: `1px solid ${C.cyan}44`,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: C.cyan,
+                      }}
+                    >
+                      <ExternalLink size={13} /> Live Demo
+                    </a>
+                  </div>
                 </div>
 
                 <p style={{ fontSize: 14, color: C.sub, lineHeight: 1.8, marginTop: 12, maxWidth: 720 }}>
@@ -600,18 +733,18 @@ export default function Portfolio() {
           <div className="grid md:grid-cols-2 gap-6 mt-8">
             {PROJECTS.filter((p) => !p.featured).map((p) => (
               <div key={p.name} className="glow rounded-2xl overflow-hidden flex flex-col" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-                <div className="h-32 relative" style={{ background: C.gradient, opacity: 0.85 }}>
+                <div className="h-28 relative" style={{ background: C.gradient, opacity: 0.85 }}>
                   <div
                     className="absolute inset-0 flex items-center justify-center"
-                    style={{ background: "rgba(0,0,0,0.15)" }}
+                    style={{ background: "rgba(0,0,0,0.2)" }}
                   >
-                    <Code2 size={36} color="rgba(255,255,255,0.5)" />
+                    <Code2 size={32} color="rgba(255,255,255,0.7)" />
                   </div>
                 </div>
                 <div className="p-6 flex flex-col gap-3 flex-1">
                   <div className="flex items-start justify-between">
                     <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 17 }}>{p.name}</h3>
-                    <a href={p.link} target="_blank" rel="noreferrer"><ExternalLink size={16} color={C.sub} /></a>
+                    <a href={p.link} target="_blank" rel="noreferrer"><ExternalLink size={16} color={C.cyan} /></a>
                   </div>
                   <p style={{ fontSize: 13.5, color: C.sub, lineHeight: 1.7 }}>{p.desc}</p>
                   <div className="flex flex-wrap gap-2 mt-auto pt-2">
@@ -629,7 +762,7 @@ export default function Portfolio() {
       </section>
 
       {/* EDUCATION + CERTS */}
-      <section id="education" className="py-20">
+      <section id="education" className="py-20" style={{ background: C.bgAlt }}>
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <SectionLabel>Background</SectionLabel>
           <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(26px,4vw,36px)" }}>Education & Certifications</h2>
@@ -663,51 +796,155 @@ export default function Portfolio() {
                 </div>
               ))}
               <div className="rounded-2xl p-5" style={{ background: C.gradient }}>
-                <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 14.5, color: "#050810" }}>Outside of code</p>
-                <p style={{ fontSize: 13, color: "#050810CC", marginTop: 4 }}>Cricket & problem solving</p>
+                <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 14.5, color: "#050810" }}>Outside of Code</p>
+                <p style={{ fontSize: 13, color: "#050810CC", marginTop: 4 }}>Cricket enthusiast & competitive problem solving</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CONTACT */}
-      <section id="contact" className="py-24" style={{ background: C.bgAlt }}>
-        <div className="max-w-3xl mx-auto px-5 md:px-8 text-center">
-          <SectionLabel>Get in touch</SectionLabel>
-          <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(28px,5vw,42px)" }}>
-            Let's build something <GradientText>great</GradientText>
-          </h2>
-          <p style={{ color: C.sub, fontSize: 15, marginTop: 14 }}>
-            Open to full-stack roles, internships, and interesting collaborations.
-          </p>
+      {/* CONTACT & MESSAGE FORM */}
+      <section id="contact" className="py-24">
+        <div className="max-w-4xl mx-auto px-5 md:px-8">
+          <div className="text-center">
+            <SectionLabel>Get in touch</SectionLabel>
+            <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(28px,5vw,42px)" }}>
+              Let's Build Something <GradientText>Great Together</GradientText>
+            </h2>
+            <p style={{ color: C.sub, fontSize: 15, marginTop: 14, maxWidth: 550, margin: "14px auto 0" }}>
+              Whether you have a project idea, job opportunity, or just want to connect — feel free to send a message!
+            </p>
+          </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 mt-10">
-            <a href={`mailto:${PROFILE.email}`} className="glow flex items-center gap-3 rounded-xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-              <Mail size={18} color={C.violet} />
-              <span style={{ fontSize: 13.5, wordBreak: "break-all" }}>{PROFILE.email}</span>
-            </a>
-            <a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`} className="glow flex items-center gap-3 rounded-xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-              <Phone size={18} color={C.cyan} />
-              <span style={{ fontSize: 13.5 }}>{PROFILE.phone}</span>
-            </a>
-            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="glow flex items-center gap-3 rounded-xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-              <Github size={18} color={C.text} />
-              <span style={{ fontSize: 13.5 }}>Nileshsanpada</span>
-            </a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="glow flex items-center gap-3 rounded-xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
-              <Linkedin size={18} color={C.text} />
-              <span style={{ fontSize: 13.5 }}>nilesh-sanpada</span>
-            </a>
+          <div className="grid md:grid-cols-5 gap-8 mt-12">
+            {/* Direct Contacts Info */}
+            <div className="md:col-span-2 flex flex-col gap-4">
+              <a href={`mailto:${PROFILE.email}`} className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}20` }}>
+                  <Mail size={18} color={C.violet} />
+                </div>
+                <div>
+                  <p style={{ fontSize: 11, color: C.sub, uppercase: true }}>Email Me</p>
+                  <p style={{ fontSize: 13, fontWeight: 500, wordBreak: "break-all" }}>{PROFILE.email}</p>
+                </div>
+              </a>
+
+              <a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`} className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}20` }}>
+                  <Phone size={18} color={C.cyan} />
+                </div>
+                <div>
+                  <p style={{ fontSize: 11, color: C.sub, uppercase: true }}>Call / WhatsApp</p>
+                  <p style={{ fontSize: 13, fontWeight: 500 }}>{PROFILE.phone}</p>
+                </div>
+              </a>
+
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}20` }}>
+                  <Linkedin size={18} color={C.violet} />
+                </div>
+                <div>
+                  <p style={{ fontSize: 11, color: C.sub, uppercase: true }}>LinkedIn</p>
+                  <p style={{ fontSize: 13, fontWeight: 500 }}>nilesh-sanpada</p>
+                </div>
+              </a>
+
+              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}20` }}>
+                  <Github size={18} color={C.cyan} />
+                </div>
+                <div>
+                  <p style={{ fontSize: 11, color: C.sub, uppercase: true }}>GitHub</p>
+                  <p style={{ fontSize: 13, fontWeight: 500 }}>Nileshsanpada</p>
+                </div>
+              </a>
+            </div>
+
+            {/* Interactive Form */}
+            <div className="md:col-span-3 glow rounded-2xl p-6 md:p-8" style={{ background: C.card, border: `1px solid ${C.border}` }}>
+              <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 18, marginBottom: 16 }}>
+                Send a Direct Message
+              </h3>
+              
+              {formSubmitted ? (
+                <div className="p-6 rounded-xl text-center flex flex-col items-center gap-3" style={{ background: `${C.violet}20`, border: `1px solid ${C.violet}44` }}>
+                  <CheckCircle2 size={36} color={C.cyan} />
+                  <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 16 }}>Message Prepared!</p>
+                  <p style={{ fontSize: 13, color: C.sub }}>Your email application has opened. You can hit send to complete the message.</p>
+                </div>
+              ) : (
+                <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
+                  <div>
+                    <label style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>YOUR NAME *</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="John Doe"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400"
+                      style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
+                    />
+                  </div>
+
+                  <div>
+                    <label style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>YOUR EMAIL *</label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="john@example.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400"
+                      style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
+                    />
+                  </div>
+
+                  <div>
+                    <label style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>SUBJECT / PROJECT TYPE</label>
+                    <input
+                      type="text"
+                      placeholder="Web App Project / Job Inquiry"
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400"
+                      style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
+                    />
+                  </div>
+
+                  <div>
+                    <label style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>MESSAGE *</label>
+                    <textarea
+                      required
+                      rows={4}
+                      placeholder="Hi Nilesh, I'd like to discuss a project regarding..."
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="w-full px-4 py-2.5 rounded-xl outline-none transition-all focus:border-indigo-400 resize-none"
+                      style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.text, fontSize: 14 }}
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="btn-primary flex items-center justify-center gap-2 w-full py-3.5 rounded-xl mt-2 font-bold text-sm"
+                    style={{ background: C.gradient, color: "#050810" }}
+                  >
+                    <Send size={16} /> Send Message
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
 
         <div className="max-w-6xl mx-auto px-5 md:px-8 mt-20 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: `1px solid ${C.border}` }}>
           <span style={{ fontSize: 12.5, color: C.sub }}>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</span>
           <div className="flex items-center gap-4">
-            <a href={PROFILE.github} target="_blank" rel="noreferrer"><Github size={16} color={C.sub} /></a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} color={C.sub} /></a>
-            <a href={`mailto:${PROFILE.email}`}><Mail size={16} color={C.sub} /></a>
+            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity"><Github size={16} color={C.sub} /></a>
+            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity"><Linkedin size={16} color={C.sub} /></a>
+            <a href={`mailto:${PROFILE.email}`} className="hover:opacity-80 transition-opacity"><Mail size={16} color={C.sub} /></a>
           </div>
         </div>
       </section>
