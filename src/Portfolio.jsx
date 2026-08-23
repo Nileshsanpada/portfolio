@@ -22,20 +22,9 @@ import {
   CheckCircle2,
   Globe,
   Zap,
+  Sun,
+  Moon,
 } from "lucide-react";
-
-/* ------------------------------ design tokens ------------------------------ */
-const C = {
-  bg: "#0A0E17",
-  bgAlt: "#0F1523",
-  card: "#131A29",
-  border: "#1F2A3D",
-  text: "#EAEEF6",
-  sub: "#8B96A8",
-  violet: "#7C6CF2",
-  cyan: "#3FD9E8",
-  gradient: "linear-gradient(135deg, #7C6CF2 0%, #3FD9E8 100%)",
-};
 
 const FONT_DISPLAY = '"Poppins", ui-sans-serif, system-ui, sans-serif';
 const FONT_BODY = '"Inter", ui-sans-serif, system-ui, sans-serif';
@@ -244,38 +233,43 @@ function useScrollSpy(ids) {
   return active;
 }
 
-const GradientText = ({ children, style }) => (
-  <span
-    style={{
-      background: C.gradient,
-      WebkitBackgroundClip: "text",
-      backgroundClip: "text",
-      color: "transparent",
-      ...style,
-    }}
-  >
-    {children}
-  </span>
-);
-
-const SectionLabel = ({ children }) => (
-  <p
-    style={{
-      fontFamily: FONT_BODY,
-      fontSize: 13,
-      fontWeight: 600,
-      letterSpacing: 2,
-      textTransform: "uppercase",
-      color: C.violet,
-      marginBottom: 10,
-    }}
-  >
-    {children}
-  </p>
-);
-
 /* ----------------------------------- app ------------------------------------- */
 export default function Portfolio() {
+  // Theme state with localStorage persistence
+  const [isDark, setIsDark] = useState(() => {
+    const saved = localStorage.getItem("portfolio_theme");
+    return saved ? saved === "dark" : true;
+  });
+
+  useEffect(() => {
+    localStorage.setItem("portfolio_theme", isDark ? "dark" : "light");
+  }, [isDark]);
+
+  // Dynamic Theme Colors
+  const C = isDark
+    ? {
+        bg: "#0A0E17",
+        bgAlt: "#0F1523",
+        card: "#131A29",
+        border: "#1F2A3D",
+        text: "#EAEEF6",
+        sub: "#8B96A8",
+        violet: "#7C6CF2",
+        cyan: "#3FD9E8",
+        gradient: "linear-gradient(135deg, #7C6CF2 0%, #3FD9E8 100%)",
+      }
+    : {
+        bg: "#F8FAFC",
+        bgAlt: "#F1F5F9",
+        card: "#FFFFFF",
+        border: "#E2E8F0",
+        text: "#0F172A",
+        sub: "#64748B",
+        violet: "#6366F1",
+        cyan: "#0284C7",
+        gradient: "linear-gradient(135deg, #6366F1 0%, #0284C7 100%)",
+      };
+
   const ids = ["about", "skills", "services", "experience", "projects", "education", "contact"];
   const active = useScrollSpy(ids);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -301,8 +295,38 @@ export default function Portfolio() {
     setFormData({ name: "", email: "", subject: "", message: "" });
   };
 
+  const GradientText = ({ children, style }) => (
+    <span
+      style={{
+        background: C.gradient,
+        WebkitBackgroundClip: "text",
+        backgroundClip: "text",
+        color: "transparent",
+        ...style,
+      }}
+    >
+      {children}
+    </span>
+  );
+
+  const SectionLabel = ({ children }) => (
+    <p
+      style={{
+        fontFamily: FONT_BODY,
+        fontSize: 13,
+        fontWeight: 600,
+        letterSpacing: 2,
+        textTransform: "uppercase",
+        color: C.violet,
+        marginBottom: 10,
+      }}
+    >
+      {children}
+    </p>
+  );
+
   return (
-    <div style={{ background: C.bg, color: C.text, fontFamily: FONT_BODY, minHeight: "100vh" }}>
+    <div style={{ background: C.bg, color: C.text, fontFamily: FONT_BODY, minHeight: "100vh", transition: "background-color 0.3s ease, color 0.3s ease" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
         * { box-sizing: border-box; }
@@ -348,12 +372,13 @@ export default function Portfolio() {
       {/* NAVBAR */}
       <header
         className="fixed top-0 left-0 right-0 z-50"
-        style={{ background: `${C.bg}CC`, backdropFilter: "blur(10px)", borderBottom: `1px solid ${C.border}` }}
+        style={{ background: isDark ? `${C.bg}CC` : "rgba(248, 250, 252, 0.85)", backdropFilter: "blur(10px)", borderBottom: `1px solid ${C.border}`, transition: "all 0.3s ease" }}
       >
         <div className="max-w-6xl mx-auto flex items-center justify-between px-5 md:px-8 py-4">
           <button onClick={() => goTo("about")} style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 20 }}>
             NS<GradientText>.</GradientText>
           </button>
+          
           <nav className="hidden md:flex items-center gap-7">
             {ids.map((id, i) => (
               <button
@@ -366,7 +391,23 @@ export default function Portfolio() {
               </button>
             ))}
           </nav>
+
           <div className="hidden md:flex items-center gap-3">
+            {/* Theme Toggle Button */}
+            <button
+              onClick={() => setIsDark((prev) => !prev)}
+              className="p-2 rounded-full transition-all flex items-center justify-center hover:scale-110"
+              style={{
+                background: C.card,
+                border: `1px solid ${C.border}`,
+                color: isDark ? C.cyan : "#F59E0B",
+                cursor: "pointer"
+              }}
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            >
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
             <a
               href={PROFILE.resumeUrl}
               download="Nilesh_Sanpada_Resume.pdf"
@@ -377,6 +418,7 @@ export default function Portfolio() {
             >
               <FileText size={15} /> Resume
             </a>
+
             <button
               onClick={() => goTo("contact")}
               className="btn-primary px-4 py-2 rounded-full"
@@ -385,10 +427,27 @@ export default function Portfolio() {
               Let's talk
             </button>
           </div>
-          <button className="md:hidden" onClick={() => setMenuOpen((s) => !s)}>
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+
+          <div className="flex items-center gap-2 md:hidden">
+            {/* Theme Toggle Mobile */}
+            <button
+              onClick={() => setIsDark((prev) => !prev)}
+              className="p-2 rounded-full transition-all flex items-center justify-center"
+              style={{
+                background: C.card,
+                border: `1px solid ${C.border}`,
+                color: isDark ? C.cyan : "#F59E0B",
+              }}
+            >
+              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
+            <button onClick={() => setMenuOpen((s) => !s)}>
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
+
         {menuOpen && (
           <div className="md:hidden flex flex-col gap-1 px-5 pb-4" style={{ borderTop: `1px solid ${C.border}` }}>
             {ids.map((id, i) => (
@@ -414,7 +473,7 @@ export default function Portfolio() {
       <section id="about" className="relative overflow-hidden">
         <div
           className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full spin-slow"
-          style={{ background: C.gradient, filter: "blur(120px)", opacity: 0.28 }}
+          style={{ background: C.gradient, filter: "blur(120px)", opacity: isDark ? 0.28 : 0.18 }}
         />
         <div className="max-w-6xl mx-auto px-5 md:px-8 pt-36 pb-20 grid md:grid-cols-2 gap-12 items-center relative">
           <div>
@@ -439,7 +498,7 @@ export default function Portfolio() {
                 download="Nilesh_Sanpada_Resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="btn-primary flex items-center gap-2.5 px-6 py-3.5 rounded-full"
+                className="btn-primary flex items-center gap-2.5 px-6 py-3.5 rounded-full shadow-lg"
                 style={{ background: C.gradient, color: "#050810", fontFamily: FONT_BODY, fontWeight: 700, fontSize: 14 }}
               >
                 <Download size={17} /> Download Resume
@@ -464,7 +523,7 @@ export default function Portfolio() {
             <div className="relative floaty">
               <div
                 className="w-64 h-64 md:w-80 md:h-80 rounded-full flex items-center justify-center"
-                style={{ background: C.gradient, boxShadow: `0 40px 90px -20px ${C.violet}66` }}
+                style={{ background: C.gradient, boxShadow: isDark ? `0 40px 90px -20px ${C.violet}66` : "0 20px 50px -10px rgba(99, 102, 241, 0.25)" }}
               >
                 <div
                   className="w-[94%] h-[94%] rounded-full overflow-hidden"
