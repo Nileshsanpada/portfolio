@@ -164,6 +164,20 @@ const PROJECTS = [
     featured: true,
   },
   {
+    name: "Opportunex — Job Portal Application",
+    desc: "Full-stack job portal built using the MERN stack (MongoDB, Express.js, React.js, Node.js) to connect students seeking job opportunities with recruiters. Built a responsive React interface with reusable components, form handling, and API integration. Developed REST APIs and backend services for user, job, and application management.",
+    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "REST APIs", "Git"],
+    highlights: [
+      "Full-stack MERN job portal connecting job seekers & recruiters",
+      "Responsive React interface with component-driven state & forms",
+      "RESTful APIs built with Express & Node.js for job & user management",
+      "MongoDB database integration for user, job & application tracking",
+    ],
+    link: "https://mern-stack-project-khe7.vercel.app/",
+    githubLink: "https://github.com/Nileshsanpada",
+    featured: true,
+  },
+  {
     name: "Secure Task Management REST API",
     desc: "Developed a secure REST API for task management using Spring Boot, Spring Security, JWT authentication, JPA, and MySQL. Features role-based authorization, structured request/response handling, and exception validation for reliable API behavior.",
     stack: ["Spring Boot", "Spring Security", "JWT", "JPA", "Hibernate", "MySQL"],
@@ -179,13 +193,11 @@ const PROJECTS = [
     name: "Full-Stack Authentication Application",
     desc: "Full-stack authentication application connecting a React.js frontend with Spring Boot REST APIs and MySQL. Implemented registration, login, input validation, HTTP exception handling, and controller-service-repository architecture.",
     stack: ["React.js", "Spring Boot", "REST API", "MySQL", "JavaScript"],
-    link: "https://github.com/Nileshsanpada",
-    githubLink: "https://github.com/Nileshsanpada",
-  },
-  {
-    name: "MERN Stack Web Application",
-    desc: "Developed a full-stack web application using React.js, Node.js, Express.js, and MongoDB. Created RESTful APIs and integrated frontend components with backend services for data-driven functionality.",
-    stack: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    highlights: [
+      "Secure user registration and authentication flow",
+      "RESTful API integration between React and Spring Boot",
+      "Layered Controller-Service-Repository backend design",
+    ],
     link: "https://github.com/Nileshsanpada",
     githubLink: "https://github.com/Nileshsanpada",
   },
@@ -573,19 +585,7 @@ export default function Portfolio() {
                 </div>
               </div>
               
-              {/* Profile Photo Sub-Badge */}
-              <div
-                className="absolute -bottom-2 -left-4 px-4 py-2.5 rounded-xl flex items-center gap-2.5 shadow-xl"
-                style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}
-              >
-                <span className="relative flex h-3 w-3">
-                  <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                </span>
-                <span style={{ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 600, color: C.text }}>
-                  Full Stack Java & React Developer
-                </span>
-              </div>
+
             </div>
           </div>
         </div>
