@@ -19,7 +19,7 @@ export default function CertificationsSection() {
             eyebrow="Credentials"
             id="certifications-heading"
             title="Professional Certifications"
-            subtitle="Completed courses and certifications in AI agents, LLM mechanics, and full-stack software engineering. Verification links are added only when official public URLs are available."
+            subtitle="Completed courses and certifications in AI agents, model mechanics, and full-stack software engineering."
           />
         </Reveal>
 

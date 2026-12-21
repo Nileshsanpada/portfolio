@@ -76,18 +76,6 @@ export default function MercorExperienceCard({ data }) {
                   <Briefcase size={10.5} aria-hidden="true" />
                   {data.employmentType}
                 </span>
-
-                <span
-                  className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full"
-                  style={{
-                    background: "rgba(34, 197, 94, 0.12)",
-                    color: "#22C55E",
-                    border: "1px solid rgba(34, 197, 94, 0.25)",
-                  }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" aria-hidden="true" />
-                  Active
-                </span>
               </div>
 
               <h3

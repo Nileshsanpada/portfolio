@@ -7,8 +7,6 @@ import {
 
 /**
  * Mercor contract role data.
- * Internal project names, rubrics, client identities, and assessment materials
- * are intentionally omitted to respect confidentiality guidelines.
  */
 export const MERCOR_EXPERIENCE = {
   company: "Mercor",
@@ -19,54 +17,50 @@ export const MERCOR_EXPERIENCE = {
   location: "Remote",
   duration: "2026 – Present",
   summary:
-    "Contributing remotely on contract to AI training and technical evaluation initiatives. Focused on improving factual accuracy, reasoning quality, code correctness, and instruction-following performance of AI-generated outputs.",
+    "Contributing to AI training and technical evaluation initiatives with a focus on software engineering, large language model performance, technical reasoning, and structured quality assessment.",
   contributions: [
     {
       id: "llm-evaluation",
-      title: "LLM Evaluation",
+      title: "Large Language Model Evaluation",
       icon: Brain,
       accent: "violet",
-      status: "Active",
       points: [
-        "Response quality, grounding & factual accuracy",
+        "Response quality, grounding, and factual accuracy",
         "Technical correctness verification",
         "Reasoning and instruction adherence",
       ],
     },
     {
       id: "software-engineering",
-      title: "Software Engineering",
+      title: "Software Engineering & Code Analysis",
       icon: Code2,
       accent: "cyan",
-      status: "Active",
       points: [
         "Programming-focused technical analysis",
         "Code quality and logical correctness",
-        "Implementation & edge-case review",
+        "Implementation and edge-case evaluation",
       ],
     },
     {
       id: "ai-training",
-      title: "AI Training",
+      title: "AI Training & Human Feedback",
       icon: Sparkles,
       accent: "violet",
-      status: "Active",
       points: [
         "Human-in-the-loop feedback workflows",
         "Structured, rubric-aligned critiques",
-        "Iterative improvement of AI outputs",
+        "Iterative improvement of AI-generated outputs",
       ],
     },
     {
       id: "technical-qa",
-      title: "QA & Calibration",
+      title: "Technical Quality Assessment",
       icon: ShieldCheck,
       accent: "cyan",
-      status: "Onboarding",
       points: [
-        "Evaluation rubric alignment & consistency",
-        "Structured quality assurance documentation",
-        "Reviewer onboarding & calibration (in progress)",
+        "Evaluation rubrics and consistency checks",
+        "Structured technical documentation",
+        "Quality-focused assessment standards",
       ],
     },
   ],
@@ -85,7 +79,7 @@ export const MERCOR_EXPERIENCE = {
     "Technical Reasoning",
   ],
   confidentialityNote:
-    "Engagement details are shared at a high level only. Internal project names, evaluation rubrics, assessment content, proprietary datasets, and client materials remain strictly confidential. Reviewer onboarding and calibration activities are ongoing and are not represented as completed professional reviewing work.",
+    "Project-specific details are omitted to respect confidentiality obligations.",
 };
 
 export const ADDITIONAL_EXPERIENCE = [
@@ -99,7 +93,7 @@ export const ADDITIONAL_EXPERIENCE = [
       "Built a full-stack task management app using MongoDB, Express.js, React.js, and Node.js.",
       "Implemented JWT authentication with protected routes, registration, and login.",
       "Designed RESTful CRUD APIs with Mongoose ODM for structured data persistence.",
-      "Delivered a responsive React UI following Git/GitHub version control workflows.",
+      "Delivered a responsive React UI following Git and GitHub version control workflows.",
     ],
   },
 ];
