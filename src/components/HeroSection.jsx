@@ -155,15 +155,15 @@ export default function HeroSection({ onNavigate }) {
               <a
                 href={`mailto:${PROFILE.email}`}
                 aria-label="Send email"
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors hover:opacity-80"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors hover:opacity-80 max-w-full break-all"
                 style={{
                   background: "var(--surface)",
                   border: "1px solid var(--border)",
                   color: "var(--text-secondary)",
                 }}
               >
-                <Mail size={14} aria-hidden="true" />
-                {PROFILE.email}
+                <Mail size={14} className="flex-shrink-0" aria-hidden="true" />
+                <span className="truncate">{PROFILE.email}</span>
               </a>
               <span
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs"

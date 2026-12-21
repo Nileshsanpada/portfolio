@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ArrowUpRight, CheckCircle2, Github, Terminal } from "lucide-react";
 import { PROJECT_CATEGORIES, PROJECTS } from "../data/portfolio.js";
 import { handleSpotlightMove } from "../hooks/useSpotlight.js";
+import ArchitectureDiagram from "./ArchitectureDiagram.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 import Reveal from "./Reveal.jsx";
 
@@ -253,10 +254,11 @@ export default function ProjectsSection() {
                               style={{ color: "var(--text-muted)" }}
                             >
                               <Terminal size={11} aria-hidden="true" />
-                              system.summary
+                              architecture.flow
                             </span>
                           </div>
-                          <div className="p-5 flex flex-col gap-3 font-mono-tech text-[12px]">
+                          <ArchitectureDiagram steps={project.diagram} />
+                          <div className="p-4 sm:p-5 flex flex-col gap-3 font-mono-tech text-[11.5px] sm:text-[12px]">
                             {project.previewLines.map((line, lineIdx) => {
                               const [key, ...rest] = line.split("  ");
                               const value = rest.join(" ").trim();

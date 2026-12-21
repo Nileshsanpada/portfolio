@@ -67,15 +67,18 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 section[id] {
@@ -123,7 +126,8 @@ section[id] {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+    border-color 140ms ease, box-shadow 0.24s ease, background-color 140ms ease,
+    color 140ms ease;
   overflow: hidden;
 }
 
@@ -160,7 +164,8 @@ section[id] {
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
-  transition: border-color 0.24s ease, background-color 0.24s ease;
+  transition: border-color 140ms ease, background-color 140ms ease,
+    color 140ms ease;
 }
 
 /* Contribution card subtle hover lift */
@@ -285,7 +290,9 @@ section[id] {
   .contribution-card,
   .skill-tag,
   .btn-primary-pro,
-  .btn-secondary-pro {
+  .btn-secondary-pro,
+  .surface-card,
+  body {
     transition: none !important;
   }
 

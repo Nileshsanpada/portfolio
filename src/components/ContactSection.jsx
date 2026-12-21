@@ -6,6 +6,7 @@ import {
   Github,
   Linkedin,
   Mail,
+  MessageCircle,
   Phone,
   Send,
 } from "lucide-react";
@@ -145,15 +146,45 @@ export default function ContactSection() {
                 >
                   <Phone size={17} style={{ color: "var(--accent-2)" }} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p
                     className="font-mono-tech text-[10.5px] uppercase tracking-[0.1em]"
                     style={{ color: "var(--text-muted)" }}
                   >
-                    Call / WhatsApp
+                    Telephone
                   </p>
                   <p className="text-[13px] font-medium" style={{ color: "var(--text)" }}>
                     {PROFILE.phone}
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href={`https://wa.me/${PROFILE.phone.replace(/\D/g, "")}`}
+                target="_blank"
+                rel="noreferrer"
+                onMouseMove={handleSpotlightMove}
+                className="pro-card flex items-center gap-3.5 rounded-2xl p-4"
+              >
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{
+                    background: "rgba(34, 197, 94, 0.12)",
+                    border: "1px solid rgba(34, 197, 94, 0.25)",
+                  }}
+                  aria-hidden="true"
+                >
+                  <MessageCircle size={17} style={{ color: "#22C55E" }} />
+                </div>
+                <div className="min-w-0">
+                  <p
+                    className="font-mono-tech text-[10.5px] uppercase tracking-[0.1em]"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    WhatsApp
+                  </p>
+                  <p className="text-[13px] font-medium" style={{ color: "var(--text)" }}>
+                    Message on WhatsApp
                   </p>
                 </div>
               </a>

@@ -21,7 +21,7 @@ export default function ExperienceSection() {
             eyebrow="Career & Contributions"
             id="professional-experience-heading"
             title="Professional Experience"
-            subtitle="Applying software engineering fundamentals and technical reasoning to large language model evaluation, AI training workflows, and full-stack development."
+            subtitle="Applying software engineering expertise and technical reasoning to large language model evaluation, AI training workflows, and full-stack development."
           />
         </Reveal>
 

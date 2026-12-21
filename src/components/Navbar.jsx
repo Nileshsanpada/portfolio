@@ -141,7 +141,7 @@ export default function Navbar({ active, isDark, onToggleTheme, onNavigate }) {
             <button
               type="button"
               onClick={onToggleTheme}
-              className="w-9 h-9 rounded-full flex items-center justify-center"
+              className="w-10 h-10 rounded-full flex items-center justify-center"
               style={{
                 background: "var(--surface-chip)",
                 border: "1px solid var(--border)",
@@ -149,12 +149,12 @@ export default function Navbar({ active, isDark, onToggleTheme, onNavigate }) {
               }}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
-              {isDark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+              {isDark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
             </button>
             <button
               type="button"
               onClick={() => setMenuOpen((s) => !s)}
-              className="w-9 h-9 rounded-full flex items-center justify-center"
+              className="w-10 h-10 rounded-full flex items-center justify-center"
               style={{
                 background: "var(--surface-chip)",
                 border: "1px solid var(--border)",
@@ -164,7 +164,7 @@ export default function Navbar({ active, isDark, onToggleTheme, onNavigate }) {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav"
             >
-              {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
+              {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
             </button>
           </div>
         </div>

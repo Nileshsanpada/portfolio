@@ -86,7 +86,7 @@ export default function Portfolio() {
         background: "var(--bg)",
         color: "var(--text)",
         minHeight: "100vh",
-        transition: "background-color 0.25s ease, color 0.25s ease",
+        transition: "background-color 140ms ease, color 140ms ease",
       }}
     >
       <a href="#main-content" className="skip-link">
