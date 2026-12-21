@@ -5,3 +5,98 @@
 body {
   margin: 0;
 }
+
+/* Accessible keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid #7c6cf2;
+  outline-offset: 2px;
+}
+
+/* Subtle scroll-reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Contribution cards subtle hover lift */
+.contribution-card {
+  transition: transform 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.contribution-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 108, 242, 0.45);
+}
+
+/* Skill tags subtle hover feedback */
+.skill-tag {
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.skill-tag:hover {
+  transform: translateY(-1px);
+  border-color: rgba(63, 217, 232, 0.5);
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #4f46e5;
+  color: #ffffff;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .floaty,
+  .spin-slow,
+  .pulse-dot {
+    animation: none !important;
+  }
+
+  .glow,
+  .glow::before,
+  .contribution-card,
+  .skill-tag,
+  .btn-primary,
+  .navlink::after {
+    transition: none !important;
+  }
+
+  .glow:hover,
+  .contribution-card:hover,
+  .skill-tag:hover,
+  .btn-primary:hover {
+    transform: none !important;
+  }
+}

@@ -1,5 +1,7 @@
 import profilePic from "./assets/profile.png";
 import React, { useEffect, useState } from "react";
+import ExperienceSection from "./components/ExperienceSection.jsx";
+import Reveal from "./components/Reveal.jsx";
 import {
   Github,
   Linkedin,
@@ -11,7 +13,6 @@ import {
   Menu,
   X,
   GraduationCap,
-  Briefcase,
   Code2,
   Award,
   MapPin,
@@ -24,6 +25,7 @@ import {
   Zap,
   Sun,
   Moon,
+  Brain,
 } from "lucide-react";
 
 const FONT_DISPLAY = '"Poppins", ui-sans-serif, system-ui, sans-serif';
@@ -32,11 +34,11 @@ const FONT_BODY = '"Inter", ui-sans-serif, system-ui, sans-serif';
 /* ---------------------------------- data ------------------------------------ */
 const PROFILE = {
   name: "Nilesh Sanpada",
-  role: "Full Stack Java Developer",
+  role: "AI/GenAI & Software Engineer · LLM Evaluation",
   tagline:
-    "Building scalable full-stack web applications using Java, Spring Boot, React.js, and modern web technologies.",
+    "Contributing to AI training and LLM evaluation while building reliable full-stack applications with Java, Spring Boot, Python, and React.js.",
   bio:
-    "Computer Science graduate with hands-on experience building software projects using Java, Spring Boot, JavaScript, React.js, REST APIs, and SQL. Experienced in developing backend services, integrating frontend applications with APIs, and building reliable software systems. Open to engineering roles & freelance opportunities.",
+    "B.Tech Computer Science graduate (2025, Medi-Caps University, Indore) focused on AI/GenAI Engineering, LLM Evaluation, Software Engineering, and Backend Development. Currently contributing remotely on contract to AI training and technical evaluation at Mercor, alongside hands-on full-stack experience with Java, Spring Boot, Python, JavaScript, React.js, REST APIs, and SQL.",
   location: "Bengaluru, India",
   email: "nileshsanpada@gmail.com",
   phone: "+91 8827256350",
@@ -49,12 +51,37 @@ const STATS = [
   { label: "Projects Built", value: "4+" },
   { label: "CGPA", value: "8.0 / 10" },
   { label: "Location", value: "Bengaluru" },
-  { label: "Certifications", value: "1" },
+  { label: "Certifications", value: "3" },
 ];
 
-const NAV = ["About", "Skills", "Services", "Experience", "Projects", "Education", "Contact"];
+const NAV = [
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "services", label: "Services" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "contact", label: "Contact" },
+];
+
+const NAV_IDS = NAV.map((item) => item.id);
 
 const SKILLS = [
+  {
+    group: "AI, GenAI & LLM Evaluation",
+    featured: true,
+    icon: Brain,
+    items: [
+      "LLM Evaluation",
+      "AI Training",
+      "Prompt Engineering",
+      "Generative AI",
+      "Human Feedback",
+      "Technical Reasoning",
+      "Code Analysis",
+      "Quality Assurance",
+    ],
+  },
   {
     group: "Programming Languages",
     items: ["Java", "JavaScript", "SQL", "Python", "C", "C++"],
@@ -129,22 +156,6 @@ const SERVICES = [
     desc: "Transforming design ideas into responsive, pixel-perfect, and fast user interfaces using React and modern CSS frameworks.",
     icon: Sparkles,
     features: ["Mobile-Responsive Layouts", "Tailwind CSS Styling", "SEO & Performance Tuning"],
-  },
-];
-
-const EXPERIENCE = [
-  {
-    role: "MERN Stack Trainee",
-    org: "CipherSchools",
-    period: "June 2024 – July 2024",
-    bullets: [
-      "Developed a full-stack task management application using MongoDB, Express.js, React.js, and Node.js.",
-      "Implemented JWT-based authentication with secure login, registration, and protected routes.",
-      "Designed RESTful APIs for CRUD operations, improving application performance and maintainability.",
-      "Integrated MongoDB for efficient data storage and retrieval with Mongoose ODM.",
-      "Built a responsive user interface with React.js, ensuring a seamless user experience across devices.",
-      "Used Git and GitHub for version control and collaborative development practices.",
-    ],
   },
 ];
 
@@ -288,10 +299,9 @@ export default function Portfolio() {
         chipBg: "#F1F5F9",
       };
 
-  const ids = ["about", "skills", "services", "experience", "projects", "education", "contact"];
-  const active = useScrollSpy(ids);
+  const active = useScrollSpy(NAV_IDS);
   const [menuOpen, setMenuOpen] = useState(false);
-  
+
   // Contact form state
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -335,7 +345,7 @@ export default function Portfolio() {
         fontWeight: 600,
         letterSpacing: 2,
         textTransform: "uppercase",
-        color: C.violet,
+        color: isDark ? "#A499FF" : C.violet,
         marginBottom: 10,
       }}
     >
@@ -345,13 +355,15 @@ export default function Portfolio() {
 
   return (
     <div style={{ background: C.bg, color: C.text, fontFamily: FONT_BODY, minHeight: "100vh", transition: "background-color 0.3s ease, color 0.3s ease" }}>
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
         * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         section { scroll-margin-top: 90px; }
         ::selection { background: ${C.violet}33; }
-        .glow { position: relative; transition: all 0.3s ease; }
+        .glow { position: relative; transition: transform 0.25s ease, box-shadow 0.25s ease; }
         .glow::before {
           content: '';
           position: absolute;
@@ -367,7 +379,7 @@ export default function Portfolio() {
           pointer-events: none;
         }
         .glow:hover::before { opacity: 1; }
-        .glow:hover { transform: translateY(-3px); }
+        .glow:hover { transform: translateY(-2px); }
         .navlink { position: relative; }
         .navlink::after {
           content: '';
@@ -380,10 +392,10 @@ export default function Portfolio() {
         .navlink.active::after, .navlink:hover::after { width: 100%; }
         .btn-primary { transition: transform .2s ease, box-shadow .2s ease; }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px ${isDark ? C.violet + "88" : "rgba(79, 70, 229, 0.35)"}; }
-        @keyframes float { 0%,100%{ transform: translateY(0px);} 50%{ transform: translateY(-14px);} }
+        @keyframes float { 0%,100%{ transform: translateY(0px);} 50%{ transform: translateY(-10px);} }
         .floaty { animation: float 5s ease-in-out infinite; }
         @keyframes spin-slow { to { transform: rotate(360deg); } }
-        .spin-slow { animation: spin-slow 22s linear infinite; }
+        .spin-slow { animation: spin-slow 24s linear infinite; }
         @keyframes pulse-ring { 0% { transform: scale(0.95); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 0.4; } 100% { transform: scale(0.95); opacity: 0.8; } }
         .pulse-dot { animation: pulse-ring 2s infinite ease-in-out; }
       `}</style>
@@ -396,42 +408,57 @@ export default function Portfolio() {
           backdropFilter: "blur(12px)",
           borderBottom: `1px solid ${C.border}`,
           boxShadow: isDark ? "none" : "0 1px 10px rgba(0,0,0,0.03)",
-          transition: "all 0.3s ease"
+          transition: "background-color 0.3s ease, border-color 0.3s ease",
         }}
       >
         <div className="max-w-6xl mx-auto flex items-center justify-between px-5 md:px-8 py-4">
-          <button onClick={() => goTo("about")} style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 20 }}>
+          <a
+            href="#about"
+            onClick={(e) => {
+              e.preventDefault();
+              goTo("about");
+            }}
+            style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 20, color: C.text }}
+            aria-label="Nilesh Sanpada — Back to top"
+          >
             NS<GradientText>.</GradientText>
-          </button>
-          
-          <nav className="hidden md:flex items-center gap-7">
-            {ids.map((id, i) => (
-              <button
-                key={id}
-                onClick={() => goTo(id)}
-                className={`navlink ${active === id ? "active" : ""}`}
-                style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 500, color: active === id ? C.text : C.sub }}
+          </a>
+
+          <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
+            {NAV.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  goTo(item.id);
+                }}
+                aria-current={active === item.id ? "location" : undefined}
+                className={`navlink ${active === item.id ? "active" : ""}`}
+                style={{ fontFamily: FONT_BODY, fontSize: 13.5, fontWeight: 500, color: active === item.id ? C.text : C.sub }}
               >
-                {NAV[i]}
-              </button>
+                {item.label}
+              </a>
             ))}
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
             {/* Theme Toggle Button */}
             <button
+              type="button"
               onClick={() => setIsDark((prev) => !prev)}
-              className="p-2 rounded-full transition-all flex items-center justify-center hover:scale-110"
+              className="p-2 rounded-full transition-all flex items-center justify-center hover:scale-105"
               style={{
                 background: C.card,
                 border: `1px solid ${C.border}`,
                 color: isDark ? C.cyan : "#D97706",
                 boxShadow: C.cardShadow,
-                cursor: "pointer"
+                cursor: "pointer",
               }}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
               title={isDark ? "Switch to Professional Light Mode" : "Switch to Dark Mode"}
             >
-              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+              {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
             </button>
 
             <a
@@ -445,13 +472,14 @@ export default function Portfolio() {
                 background: isDark ? `${C.violet}15` : `${C.violet}10`,
                 fontSize: 13,
                 fontWeight: 600,
-                color: isDark ? C.cyan : C.violet
+                color: isDark ? C.cyan : C.violet,
               }}
             >
-              <FileText size={15} /> Resume
+              <FileText size={15} aria-hidden="true" /> Resume
             </a>
 
             <button
+              type="button"
               onClick={() => goTo("contact")}
               className="btn-primary px-4 py-2 rounded-full"
               style={{ background: C.gradient, fontFamily: FONT_BODY, fontWeight: 600, fontSize: 13, color: C.btnText }}
@@ -463,6 +491,7 @@ export default function Portfolio() {
           <div className="flex items-center gap-2 md:hidden">
             {/* Theme Toggle Mobile */}
             <button
+              type="button"
               onClick={() => setIsDark((prev) => !prev)}
               className="p-2 rounded-full transition-all flex items-center justify-center"
               style={{
@@ -470,22 +499,46 @@ export default function Portfolio() {
                 border: `1px solid ${C.border}`,
                 color: isDark ? C.cyan : "#D97706",
               }}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
             >
-              {isDark ? <Sun size={18} /> : <Moon size={18} />}
+              {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
             </button>
 
-            <button onClick={() => setMenuOpen((s) => !s)}>
-              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((s) => !s)}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              className="p-1.5 rounded-lg"
+              style={{ color: C.text }}
+            >
+              {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
             </button>
           </div>
         </div>
 
         {menuOpen && (
-          <div className="md:hidden flex flex-col gap-1 px-5 pb-4" style={{ background: C.card, borderTop: `1px solid ${C.border}` }}>
-            {ids.map((id, i) => (
-              <button key={id} onClick={() => goTo(id)} className="text-left py-2" style={{ fontFamily: FONT_BODY, fontSize: 15, color: C.text }}>
-                {NAV[i]}
-              </button>
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile navigation"
+            className="md:hidden flex flex-col gap-1 px-5 pb-4"
+            style={{ background: C.card, borderTop: `1px solid ${C.border}` }}
+          >
+            {NAV.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  goTo(item.id);
+                }}
+                aria-current={active === item.id ? "location" : undefined}
+                className="text-left py-2"
+                style={{ fontFamily: FONT_BODY, fontSize: 15, color: active === item.id ? C.cyan : C.text }}
+              >
+                {item.label}
+              </a>
             ))}
             <a
               href={PROFILE.resumeUrl}
@@ -495,12 +548,13 @@ export default function Portfolio() {
               className="mt-2 flex items-center justify-center gap-2 py-2.5 rounded-xl text-center"
               style={{ background: C.gradient, color: C.btnText, fontWeight: 700, fontSize: 14 }}
             >
-              <Download size={16} /> Download Resume
+              <Download size={16} aria-hidden="true" /> Download Resume
             </a>
-          </div>
+          </nav>
         )}
       </header>
 
+      <main id="main-content">
       {/* HERO / ABOUT */}
       <section id="about" className="relative overflow-hidden">
         <div
@@ -553,9 +607,9 @@ export default function Portfolio() {
             </div>
 
             <div className="flex items-center gap-5 mt-8">
-              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity"><Github size={20} color={C.sub} /></a>
-              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity"><Linkedin size={20} color={C.sub} /></a>
-              <a href={`mailto:${PROFILE.email}`} className="hover:opacity-80 transition-opacity"><Mail size={20} color={C.sub} /></a>
+              <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hover:opacity-80 transition-opacity"><Github size={20} color={C.sub} aria-hidden="true" /></a>
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="hover:opacity-80 transition-opacity"><Linkedin size={20} color={C.sub} aria-hidden="true" /></a>
+              <a href={`mailto:${PROFILE.email}`} aria-label="Send email" className="hover:opacity-80 transition-opacity"><Mail size={20} color={C.sub} aria-hidden="true" /></a>
             </div>
           </div>
 
@@ -613,31 +667,42 @@ export default function Portfolio() {
             Technical Skills
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-            {SKILLS.map((g) => (
-              <div key={g.group} className="glow rounded-2xl p-5" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
-                <div className="flex items-center gap-2 mb-3">
-                  <Code2 size={16} color={C.cyan} />
-                  <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 15 }}>{g.group}</h3>
+            {SKILLS.map((g) => {
+              const SkillIcon = g.icon || Code2;
+              return (
+                <div
+                  key={g.group}
+                  className={`glow rounded-2xl p-5 ${g.featured ? "sm:col-span-2 lg:col-span-3" : ""}`}
+                  style={{
+                    background: C.card,
+                    border: `1px solid ${g.featured ? (isDark ? C.violet + "44" : C.violet + "33") : C.border}`,
+                    boxShadow: C.cardShadow,
+                  }}
+                >
+                  <div className="flex items-center gap-2 mb-3">
+                    <SkillIcon size={16} color={g.featured ? (isDark ? "#A499FF" : C.violet) : C.cyan} aria-hidden="true" />
+                    <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 15 }}>{g.group}</h3>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {g.items.map((it) => (
+                      <span
+                        key={it}
+                        className="skill-tag px-2.5 py-1 rounded-md"
+                        style={{
+                          background: g.featured ? (isDark ? `${C.violet}14` : `${C.violet}0F`) : C.chipBg,
+                          border: `1px solid ${g.featured ? (isDark ? C.violet + "36" : C.violet + "28") : C.border}`,
+                          fontSize: 12,
+                          color: isDark ? (g.featured ? "#DCE2F4" : C.sub) : "#334155",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {it}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {g.items.map((it) => (
-                    <span
-                      key={it}
-                      className="px-2.5 py-1 rounded-md"
-                      style={{
-                        background: C.chipBg,
-                        border: `1px solid ${C.border}`,
-                        fontSize: 12,
-                        color: isDark ? C.sub : "#334155",
-                        fontWeight: 500
-                      }}
-                    >
-                      {it}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -692,38 +757,12 @@ export default function Portfolio() {
       </section>
 
       {/* EXPERIENCE */}
-      <section id="experience" className="py-20" style={{ background: C.bgAlt }}>
-        <div className="max-w-6xl mx-auto px-5 md:px-8">
-          <SectionLabel>Where I've worked</SectionLabel>
-          <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(26px,4vw,36px)" }}>Experience</h2>
-
-          <div className="mt-10 flex flex-col gap-6">
-            {EXPERIENCE.map((job) => (
-              <div key={job.role} className="glow rounded-2xl p-6 md:p-8" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: C.gradient }}>
-                    <Briefcase size={20} color={C.btnText} />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 18 }}>{job.role}</h3>
-                      <span style={{ fontSize: 12.5, color: C.sub }}>{job.period}</span>
-                    </div>
-                    <p style={{ color: C.cyan, fontSize: 14, marginTop: 2, fontWeight: 600 }}>{job.org}</p>
-                    <ul className="mt-4 flex flex-col gap-2">
-                      {job.bullets.map((b) => (
-                        <li key={b} className="flex gap-2" style={{ fontSize: 14, color: C.sub, lineHeight: 1.7 }}>
-                          <span style={{ color: C.violet }}>—</span>{b}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ExperienceSection
+        C={C}
+        isDark={isDark}
+        fontDisplay={FONT_DISPLAY}
+        SectionLabel={SectionLabel}
+      />
 
       {/* PROJECTS */}
       <section id="projects" className="py-20">
@@ -755,7 +794,7 @@ export default function Portfolio() {
                       fontWeight: 700,
                       letterSpacing: 1.5,
                       textTransform: "uppercase",
-                      color: C.violet,
+                      color: isDark ? "#A499FF" : C.violet,
                     }}
                   >
                     ★ Featured Project
@@ -849,9 +888,9 @@ export default function Portfolio() {
                   </div>
                 </div>
                 <div className="p-6 flex flex-col gap-3 flex-1">
-                  <div className="flex items-start justify-between">
+                  <div className="flex items-start justify-between gap-2">
                     <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 16 }}>{p.name}</h3>
-                    <a href={p.link} target="_blank" rel="noreferrer"><ExternalLink size={16} color={C.cyan} /></a>
+                    <a href={p.link} target="_blank" rel="noreferrer" aria-label={`Open ${p.name} on GitHub`} className="flex-shrink-0"><ExternalLink size={16} color={C.cyan} aria-hidden="true" /></a>
                   </div>
                   <p style={{ fontSize: 13, color: C.sub, lineHeight: 1.6 }}>{p.desc}</p>
                   <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
@@ -897,7 +936,7 @@ export default function Portfolio() {
                   <Award size={20} color={C.cyan} className="flex-shrink-0 mt-1" />
                   <div>
                     <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 14.5 }}>{c.name}</h3>
-                    <p style={{ fontSize: 13, color: C.violet, marginTop: 3, fontWeight: 600 }}>{c.issuer}</p>
+                    <p style={{ fontSize: 13, color: isDark ? "#A499FF" : C.violet, marginTop: 3, fontWeight: 600 }}>{c.issuer}</p>
                     <p style={{ fontSize: 13, color: C.sub, marginTop: 6, lineHeight: 1.6 }}>{c.detail}</p>
                   </div>
                 </div>
@@ -914,55 +953,55 @@ export default function Portfolio() {
       {/* CONTACT & MESSAGE FORM */}
       <section id="contact" className="py-24">
         <div className="max-w-4xl mx-auto px-5 md:px-8">
-          <div className="text-center">
+          <Reveal className="text-center">
             <SectionLabel>Get in touch</SectionLabel>
             <h2 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: "clamp(28px,5vw,42px)" }}>
-              Let's Connect & <GradientText>Build Together</GradientText>
+              Let's Connect &amp; <GradientText>Build Together</GradientText>
             </h2>
-            <p style={{ color: C.sub, fontSize: 15, marginTop: 14, maxWidth: 550, margin: "14px auto 0" }}>
-              Open to full-stack engineering roles in Bengaluru & remote opportunities. Feel free to reach out!
+            <p style={{ color: C.sub, fontSize: 15, marginTop: 14, maxWidth: 580, margin: "14px auto 0" }}>
+              Open to AI/GenAI Engineering, LLM Evaluation, Backend, and Software Engineering roles in Bengaluru &amp; remote opportunities. Feel free to reach out!
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid md:grid-cols-5 gap-8 mt-12">
             {/* Direct Contacts Info */}
             <div className="md:col-span-2 flex flex-col gap-4">
               <a href={`mailto:${PROFILE.email}`} className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
-                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}15` }}>
-                  <Mail size={18} color={C.violet} />
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}15` }} aria-hidden="true">
+                  <Mail size={18} color={isDark ? "#A499FF" : C.violet} />
                 </div>
                 <div>
-                  <p style={{ fontSize: 11, color: C.sub, uppercase: true }}>Email Me</p>
+                  <p style={{ fontSize: 11, color: C.sub, textTransform: "uppercase", letterSpacing: 0.8 }}>Email Me</p>
                   <p style={{ fontSize: 13, fontWeight: 500, wordBreak: "break-all" }}>{PROFILE.email}</p>
                 </div>
               </a>
 
               <a href={`tel:${PROFILE.phone.replace(/\s/g, "")}`} className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
-                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}15` }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}15` }} aria-hidden="true">
                   <Phone size={18} color={C.cyan} />
                 </div>
                 <div>
-                  <p style={{ fontSize: 11, color: C.sub, uppercase: true }}>Call / WhatsApp</p>
+                  <p style={{ fontSize: 11, color: C.sub, textTransform: "uppercase", letterSpacing: 0.8 }}>Call / WhatsApp</p>
                   <p style={{ fontSize: 13, fontWeight: 500 }}>{PROFILE.phone}</p>
                 </div>
               </a>
 
               <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
-                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}15` }}>
-                  <Linkedin size={18} color={C.violet} />
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.violet}15` }} aria-hidden="true">
+                  <Linkedin size={18} color={isDark ? "#A499FF" : C.violet} />
                 </div>
                 <div>
-                  <p style={{ fontSize: 11, color: C.sub, uppercase: true }}>LinkedIn</p>
+                  <p style={{ fontSize: 11, color: C.sub, textTransform: "uppercase", letterSpacing: 0.8 }}>LinkedIn</p>
                   <p style={{ fontSize: 13, fontWeight: 500 }}>nilesh-sanpada</p>
                 </div>
               </a>
 
               <a href={PROFILE.github} target="_blank" rel="noreferrer" className="glow flex items-center gap-3.5 rounded-2xl p-4" style={{ background: C.card, border: `1px solid ${C.border}`, boxShadow: C.cardShadow }}>
-                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}15` }}>
+                <div className="p-2.5 rounded-xl" style={{ background: `${C.cyan}15` }} aria-hidden="true">
                   <Github size={18} color={C.cyan} />
                 </div>
                 <div>
-                  <p style={{ fontSize: 11, color: C.sub, uppercase: true }}>GitHub</p>
+                  <p style={{ fontSize: 11, color: C.sub, textTransform: "uppercase", letterSpacing: 0.8 }}>GitHub</p>
                   <p style={{ fontSize: 13, fontWeight: 500 }}>Nileshsanpada</p>
                 </div>
               </a>
@@ -973,18 +1012,19 @@ export default function Portfolio() {
               <h3 style={{ fontFamily: FONT_DISPLAY, fontWeight: 700, fontSize: 18, marginBottom: 16 }}>
                 Send a Direct Message
               </h3>
-              
+
               {formSubmitted ? (
-                <div className="p-6 rounded-xl text-center flex flex-col items-center gap-3" style={{ background: `${C.violet}15`, border: `1px solid ${C.violet}33` }}>
-                  <CheckCircle2 size={36} color={C.cyan} />
+                <div role="status" className="p-6 rounded-xl text-center flex flex-col items-center gap-3" style={{ background: `${C.violet}15`, border: `1px solid ${C.violet}33` }}>
+                  <CheckCircle2 size={36} color={C.cyan} aria-hidden="true" />
                   <p style={{ fontFamily: FONT_DISPLAY, fontWeight: 600, fontSize: 16 }}>Message Prepared!</p>
                   <p style={{ fontSize: 13, color: C.sub }}>Your email app has opened. You can click send to deliver your message.</p>
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>YOUR NAME *</label>
+                    <label htmlFor="contact-name" style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>YOUR NAME *</label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       placeholder="John Doe"
@@ -996,8 +1036,9 @@ export default function Portfolio() {
                   </div>
 
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>YOUR EMAIL *</label>
+                    <label htmlFor="contact-email" style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>YOUR EMAIL *</label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="john@example.com"
@@ -1009,8 +1050,9 @@ export default function Portfolio() {
                   </div>
 
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>SUBJECT / PROJECT TYPE</label>
+                    <label htmlFor="contact-subject" style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>SUBJECT / PROJECT TYPE</label>
                     <input
+                      id="contact-subject"
                       type="text"
                       placeholder="Job Opportunity / Web Project"
                       value={formData.subject}
@@ -1021,8 +1063,9 @@ export default function Portfolio() {
                   </div>
 
                   <div>
-                    <label style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>MESSAGE *</label>
+                    <label htmlFor="contact-message" style={{ fontSize: 12, fontWeight: 600, color: C.sub, display: "block", marginBottom: 6 }}>MESSAGE *</label>
                     <textarea
+                      id="contact-message"
                       required
                       rows={4}
                       placeholder="Hi Nilesh, I'd like to discuss an opportunity regarding..."
@@ -1038,23 +1081,26 @@ export default function Portfolio() {
                     className="btn-primary flex items-center justify-center gap-2 w-full py-3.5 rounded-xl mt-2 font-bold text-sm shadow-md"
                     style={{ background: C.gradient, color: C.btnText }}
                   >
-                    <Send size={16} /> Send Message
+                    <Send size={16} aria-hidden="true" /> Send Message
                   </button>
                 </form>
               )}
             </div>
           </div>
         </div>
+      </section>
+      </main>
 
-        <div className="max-w-6xl mx-auto px-5 md:px-8 mt-20 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: `1px solid ${C.border}` }}>
+      <footer className="pb-12">
+        <div className="max-w-6xl mx-auto px-5 md:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3" style={{ borderTop: `1px solid ${C.border}` }}>
           <span style={{ fontSize: 12.5, color: C.sub }}>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</span>
           <div className="flex items-center gap-4">
-            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity"><Github size={16} color={C.sub} /></a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="hover:opacity-80 transition-opacity"><Linkedin size={16} color={C.sub} /></a>
-            <a href={`mailto:${PROFILE.email}`} className="hover:opacity-80 transition-opacity"><Mail size={16} color={C.sub} /></a>
+            <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hover:opacity-80 transition-opacity"><Github size={16} color={C.sub} aria-hidden="true" /></a>
+            <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="hover:opacity-80 transition-opacity"><Linkedin size={16} color={C.sub} aria-hidden="true" /></a>
+            <a href={`mailto:${PROFILE.email}`} aria-label="Send email" className="hover:opacity-80 transition-opacity"><Mail size={16} color={C.sub} aria-hidden="true" /></a>
           </div>
         </div>
-      </section>
+      </footer>
     </div>
   );
 }
