@@ -1,13 +1,8 @@
 import React from "react";
-import { Award, Briefcase, Calendar, MapPin } from "lucide-react";
-import {
-  ADDITIONAL_EXPERIENCE,
-  AI_CERTIFICATIONS,
-  MERCOR_EXPERIENCE,
-} from "../data/experience.js";
+import { Briefcase, Calendar, MapPin } from "lucide-react";
+import { ADDITIONAL_EXPERIENCE, MERCOR_EXPERIENCE } from "../data/experience.js";
 import { handleSpotlightMove } from "../hooks/useSpotlight.js";
 import MercorExperienceCard from "./MercorExperienceCard.jsx";
-import CertificationCard from "./CertificationCard.jsx";
 import SectionHeader from "./SectionHeader.jsx";
 import Reveal from "./Reveal.jsx";
 
@@ -15,7 +10,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="py-20 md:py-24"
+      className="py-16 md:py-20"
       style={{ background: "var(--bg-alt)", borderTop: "1px solid var(--border)" }}
       aria-labelledby="professional-experience-heading"
     >
@@ -30,17 +25,16 @@ export default function ExperienceSection() {
           />
         </Reveal>
 
-        {/* Timeline Wrapper */}
-        <div className="mt-12 flex flex-col gap-6">
-          <Reveal delay={60}>
+        <div className="mt-10 flex flex-col gap-5">
+          <Reveal delay={50}>
             <MercorExperienceCard data={MERCOR_EXPERIENCE} />
           </Reveal>
 
           {ADDITIONAL_EXPERIENCE.map((job, idx) => (
-            <Reveal key={`${job.org}-${job.role}`} delay={120 + idx * 60}>
+            <Reveal key={`${job.org}-${job.role}`} delay={100 + idx * 50}>
               <article
                 onMouseMove={handleSpotlightMove}
-                className="pro-card rounded-2xl p-6 md:p-8"
+                className="pro-card rounded-2xl p-6 md:p-7"
               >
                 <div className="flex items-start gap-4">
                   <div
@@ -105,7 +99,7 @@ export default function ExperienceSection() {
                       {job.bullets.map((bullet) => (
                         <li
                           key={bullet}
-                          className="flex gap-2.5 text-[13.5px] leading-[1.65]"
+                          className="flex gap-2.5 text-[13.5px] leading-[1.6]"
                           style={{ color: "var(--text-secondary)" }}
                         >
                           <span style={{ color: "var(--accent-strong)" }} aria-hidden="true">
@@ -121,25 +115,6 @@ export default function ExperienceSection() {
             </Reveal>
           ))}
         </div>
-
-        {/* Certifications Subsection */}
-        <Reveal delay={140} className="mt-14">
-          <div className="flex items-center gap-2.5 mb-5">
-            <Award size={18} style={{ color: "var(--accent-2)" }} aria-hidden="true" />
-            <h3
-              className="font-display font-semibold text-[20px] tracking-[-0.02em]"
-              style={{ color: "var(--text)" }}
-            >
-              Certifications
-            </h3>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-4">
-            {AI_CERTIFICATIONS.map((cert) => (
-              <CertificationCard key={cert.id} cert={cert} />
-            ))}
-          </div>
-        </Reveal>
       </div>
     </section>
   );

@@ -16,7 +16,7 @@ export default function HeroSection({ onNavigate }) {
   return (
     <section
       id="about"
-      className="relative overflow-hidden pt-28 md:pt-36 pb-16 md:pb-24"
+      className="relative overflow-hidden pt-24 md:pt-32 pb-12 md:pb-16"
     >
       {/* Subtle architectural grid background */}
       <div
@@ -255,7 +255,7 @@ export default function HeroSection({ onNavigate }) {
 
         {/* Clean Editorial Metrics Bar */}
         <div
-          className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-4 rounded-2xl overflow-hidden"
+          className="mt-12 md:mt-14 grid grid-cols-2 md:grid-cols-4 rounded-2xl overflow-hidden"
           style={{
             background: "var(--surface)",
             border: "1px solid var(--border)",

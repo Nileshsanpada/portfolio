@@ -87,7 +87,7 @@ export default function Navbar({ active, isDark, onToggleTheme, onNavigate }) {
                   href={`#${item.id}`}
                   onClick={(e) => handleLink(e, item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className="px-3 py-1.5 rounded-full text-[13px] font-medium transition-all"
+                  className="px-2.5 py-1.5 rounded-full text-[12.5px] font-medium transition-all whitespace-nowrap"
                   style={{
                     color: isActive ? "var(--text)" : "var(--text-secondary)",
                     background: isActive ? "var(--surface-chip)" : "transparent",

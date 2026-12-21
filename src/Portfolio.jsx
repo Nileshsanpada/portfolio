@@ -6,28 +6,49 @@ import ExperienceSection from "./components/ExperienceSection.jsx";
 import ProjectsSection from "./components/ProjectsSection.jsx";
 import SkillsSection from "./components/SkillsSection.jsx";
 import ServicesSection from "./components/ServicesSection.jsx";
+import CertificationsSection from "./components/CertificationsSection.jsx";
 import EducationSection from "./components/EducationSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 
 const NAV_IDS = NAV.map((item) => item.id);
+const NAV_OFFSET = 96;
 
-function useScrollSpy(ids) {
+/**
+ * Deterministic scroll-position spy so sticky header offsets never cause
+ * missed or stuck active-section indicators.
+ */
+function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0]);
+
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: "-38% 0px -52% 0px" }
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
+    const updateActive = () => {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollY + window.innerHeight >= docHeight - 60) {
+        setActive(ids[ids.length - 1]);
+        return;
+      }
+
+      const probe = scrollY + NAV_OFFSET + 48;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= probe) {
+          current = id;
+        }
+      }
+      setActive(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    return () => {
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
   }, [ids]);
+
   return active;
 }
 
@@ -41,12 +62,22 @@ export default function Portfolio() {
     const theme = isDark ? "dark" : "light";
     localStorage.setItem("portfolio_theme", theme);
     document.documentElement.setAttribute("data-theme", theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", isDark ? "#09090B" : "#FCFCFD");
+    }
   }, [isDark]);
 
-  const active = useScrollSpy(NAV_IDS);
+  const active = useActiveSection(NAV_IDS);
 
   const goTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const el = document.getElementById(id);
+    if (!el) return;
+    const targetTop = Math.max(
+      0,
+      el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET
+    );
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
   };
 
   return (
@@ -75,6 +106,7 @@ export default function Portfolio() {
         <ProjectsSection />
         <SkillsSection />
         <ServicesSection onNavigate={goTo} />
+        <CertificationsSection />
         <EducationSection />
         <ContactSection />
       </main>

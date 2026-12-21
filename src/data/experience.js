@@ -3,16 +3,12 @@ import {
   Code2,
   Sparkles,
   ShieldCheck,
-  Bot,
-  Cpu,
 } from "lucide-react";
 
 /**
  * Mercor contract role data.
- *
- * Logo note: If you obtain an official Mercor brand SVG/PNG you are permitted
- * to display, import it from `src/assets/` and assign it to `logoSrc`.
- * When `logoSrc` is null, the UI renders a minimal monochrome monogram badge.
+ * Internal project names, rubrics, client identities, and assessment materials
+ * are intentionally omitted to respect confidentiality guidelines.
  */
 export const MERCOR_EXPERIENCE = {
   company: "Mercor",
@@ -23,16 +19,17 @@ export const MERCOR_EXPERIENCE = {
   location: "Remote",
   duration: "2026 – Present",
   summary:
-    "Contributing to AI training and evaluation initiatives through technical expertise in software engineering, programming, problem-solving, and large language model evaluation. Focused on improving the accuracy, reliability, reasoning capabilities, and instruction-following performance of AI-generated outputs.",
+    "Contributing remotely on contract to AI training and technical evaluation initiatives. Focused on improving factual accuracy, reasoning quality, code correctness, and instruction-following performance of AI-generated outputs.",
   contributions: [
     {
       id: "llm-evaluation",
       title: "LLM Evaluation",
       icon: Brain,
       accent: "violet",
+      status: "Active",
       points: [
-        "AI response quality assessment",
-        "Technical correctness",
+        "Response quality, grounding & factual accuracy",
+        "Technical correctness verification",
         "Reasoning and instruction adherence",
       ],
     },
@@ -41,10 +38,11 @@ export const MERCOR_EXPERIENCE = {
       title: "Software Engineering",
       icon: Code2,
       accent: "cyan",
+      status: "Active",
       points: [
         "Programming-focused technical analysis",
         "Code quality and logical correctness",
-        "Problem-solving and implementation evaluation",
+        "Implementation & edge-case review",
       ],
     },
     {
@@ -52,21 +50,23 @@ export const MERCOR_EXPERIENCE = {
       title: "AI Training",
       icon: Sparkles,
       accent: "violet",
+      status: "Active",
       points: [
-        "Human-in-the-loop evaluation workflows",
-        "Structured feedback",
-        "AI-generated content improvement",
+        "Human-in-the-loop feedback workflows",
+        "Structured, rubric-aligned critiques",
+        "Iterative improvement of AI outputs",
       ],
     },
     {
       id: "technical-qa",
-      title: "Technical Quality Assurance",
+      title: "QA & Calibration",
       icon: ShieldCheck,
       accent: "cyan",
+      status: "Onboarding",
       points: [
-        "Evaluation rubrics",
-        "Consistency and reliability",
-        "Reviewer onboarding and calibration activities",
+        "Evaluation rubric alignment & consistency",
+        "Structured quality assurance documentation",
+        "Reviewer onboarding & calibration (in progress)",
       ],
     },
   ],
@@ -85,12 +85,9 @@ export const MERCOR_EXPERIENCE = {
     "Technical Reasoning",
   ],
   confidentialityNote:
-    "Engagement details are shared at a high level only. Project specifics, internal documents, evaluation rubrics, assessment content, proprietary datasets, and client materials remain strictly confidential.",
+    "Engagement details are shared at a high level only. Internal project names, evaluation rubrics, assessment content, proprietary datasets, and client materials remain strictly confidential. Reviewer onboarding and calibration activities are ongoing and are not represented as completed professional reviewing work.",
 };
 
-/**
- * Additional experience preserved from the original portfolio.
- */
 export const ADDITIONAL_EXPERIENCE = [
   {
     role: "MERN Stack Trainee",
@@ -99,39 +96,10 @@ export const ADDITIONAL_EXPERIENCE = [
     location: "Remote",
     period: "June 2024 – July 2024",
     bullets: [
-      "Developed a full-stack task management application using MongoDB, Express.js, React.js, and Node.js.",
-      "Implemented JWT-based authentication with secure login, registration, and protected routes.",
-      "Designed RESTful APIs for CRUD operations, improving application performance and maintainability.",
-      "Integrated MongoDB for efficient data storage and retrieval with Mongoose ODM.",
-      "Built a responsive user interface with React.js, ensuring a seamless user experience across devices.",
-      "Used Git and GitHub for version control and collaborative development practices.",
+      "Built a full-stack task management app using MongoDB, Express.js, React.js, and Node.js.",
+      "Implemented JWT authentication with protected routes, registration, and login.",
+      "Designed RESTful CRUD APIs with Mongoose ODM for structured data persistence.",
+      "Delivered a responsive React UI following Git/GitHub version control workflows.",
     ],
-  },
-];
-
-/**
- * AI & technical certifications shown under Professional Experience.
- * Add `verifyUrl`, `issuer`, or `issuedDate` only when verified values are provided.
- */
-export const AI_CERTIFICATIONS = [
-  {
-    id: "introduction-to-agents",
-    title: "Introduction to Agents",
-    category: "AI Agents & Workflows",
-    icon: Bot,
-    accent: "violet",
-    issuer: null,
-    issuedDate: null,
-    verifyUrl: null,
-  },
-  {
-    id: "mastering-model-mechanics",
-    title: "Mastering Model Mechanics",
-    category: "LLM Foundations & Reasoning",
-    icon: Cpu,
-    accent: "cyan",
-    issuer: null,
-    issuedDate: null,
-    verifyUrl: null,
   },
 ];

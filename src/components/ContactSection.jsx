@@ -61,14 +61,14 @@ export default function ContactSection() {
     <>
       <section
         id="contact"
-        className="py-20 md:py-28"
-        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
+        className="py-16 md:py-20"
+        style={{ background: "var(--bg-alt)", borderTop: "1px solid var(--border)" }}
         aria-labelledby="contact-heading"
       >
         <div className="max-w-5xl mx-auto px-5 md:px-8">
           <Reveal>
             <SectionHeader
-              index="06"
+              index="07"
               eyebrow="Get in Touch"
               id="contact-heading"
               align="center"
@@ -358,8 +358,8 @@ export default function ContactSection() {
       </section>
 
       <footer
-        className="py-10"
-        style={{ background: "var(--bg-alt)", borderTop: "1px solid var(--border)" }}
+        className="py-8"
+        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
       >
         <div className="max-w-6xl mx-auto px-5 md:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">

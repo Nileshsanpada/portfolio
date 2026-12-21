@@ -6,6 +6,7 @@ export default function ContributionCard({ item }) {
   const isViolet = item.accent === "violet";
   const accentColor = isViolet ? "var(--accent-strong)" : "var(--accent-2)";
   const accentSoft = isViolet ? "var(--accent-soft)" : "var(--accent-2-soft)";
+  const isOnboarding = item.status === "Onboarding";
 
   return (
     <article
@@ -15,15 +16,37 @@ export default function ContributionCard({ item }) {
         border: "1px solid var(--border)",
       }}
     >
-      <div
-        className="w-9 h-9 rounded-lg flex items-center justify-center mb-4 flex-shrink-0"
-        style={{
-          background: accentSoft,
-          border: "1px solid var(--border)",
-        }}
-        aria-hidden="true"
-      >
-        <Icon size={17} style={{ color: accentColor }} strokeWidth={1.9} />
+      <div className="flex items-center justify-between gap-2 mb-4">
+        <div
+          className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
+          style={{
+            background: accentSoft,
+            border: "1px solid var(--border)",
+          }}
+          aria-hidden="true"
+        >
+          <Icon size={17} style={{ color: accentColor }} strokeWidth={1.9} />
+        </div>
+        {item.status && (
+          <span
+            className="font-mono-tech text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 rounded-full"
+            style={
+              isOnboarding
+                ? {
+                    background: "rgba(251, 191, 36, 0.12)",
+                    color: "#FBBF24",
+                    border: "1px solid rgba(251, 191, 36, 0.25)",
+                  }
+                : {
+                    background: "rgba(34, 197, 94, 0.1)",
+                    color: "#4ADE80",
+                    border: "1px solid rgba(34, 197, 94, 0.22)",
+                  }
+            }
+          >
+            {item.status}
+          </span>
+        )}
       </div>
 
       <h5

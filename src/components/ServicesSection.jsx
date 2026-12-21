@@ -9,7 +9,7 @@ export default function ServicesSection({ onNavigate }) {
   return (
     <section
       id="services"
-      className="py-20 md:py-24"
+      className="py-16 md:py-20"
       style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
       aria-labelledby="services-heading"
     >
@@ -20,15 +20,15 @@ export default function ServicesSection({ onNavigate }) {
             eyebrow="What I Deliver"
             id="services-heading"
             title="Engineering Services"
-            subtitle="Practical, maintainable software solutions across backend architecture, full-stack web apps, and modern UI engineering."
+            subtitle="AI application development, RAG assistants, agent workflow orchestration, LLM evaluation, and full-stack backend systems."
           />
         </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-4 mt-12">
+        <div className="grid md:grid-cols-2 gap-4 mt-10 items-stretch">
           {SERVICES.map((srv, idx) => {
             const Icon = srv.icon;
             return (
-              <Reveal key={srv.title} delay={idx * 60}>
+              <Reveal key={srv.title} delay={idx * 50} className="h-full">
                 <article
                   onMouseMove={handleSpotlightMove}
                   className="pro-card rounded-2xl p-6 md:p-7 h-full flex flex-col justify-between"

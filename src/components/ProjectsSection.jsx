@@ -17,7 +17,7 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="py-20 md:py-24"
+      className="py-16 md:py-20"
       style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
       aria-labelledby="projects-heading"
     >
@@ -29,7 +29,7 @@ export default function ProjectsSection() {
               eyebrow="Selected Work"
               id="projects-heading"
               title="Featured Engineering Projects"
-              subtitle="Full-stack web platforms, AI agent workflows, fault-tolerant Java pipelines, and secure REST APIs."
+              subtitle="AI/GenAI applications first, followed by fault-tolerant backend systems and full-stack platforms."
             />
 
             {/* Interactive Category Filter Pills */}
@@ -149,25 +149,41 @@ export default function ProjectsSection() {
                         ))}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3 mt-7">
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="btn-primary-pro inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold"
-                        >
-                          Live Demo
-                          <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                        <a
-                          href={project.githubLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="btn-secondary-pro inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
-                        >
-                          <Github size={14} aria-hidden="true" />
-                          Source Code
-                        </a>
+                      <div className="flex flex-wrap items-center gap-3 mt-6">
+                        {project.link && (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn-primary-pro inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold"
+                          >
+                            Live Demo
+                            <ArrowUpRight size={14} aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.githubLink && (
+                          <a
+                            href={project.githubLink}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn-secondary-pro inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-medium"
+                          >
+                            <Github size={14} aria-hidden="true" />
+                            Source Code
+                          </a>
+                        )}
+                        {!project.link && !project.githubLink && project.repoNote && (
+                          <span
+                            className="font-mono-tech text-[11.5px] px-3 py-1.5 rounded-full"
+                            style={{
+                              background: "var(--surface-chip)",
+                              border: "1px solid var(--border)",
+                              color: "var(--text-muted)",
+                            }}
+                          >
+                            {project.repoNote}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -242,9 +258,9 @@ export default function ProjectsSection() {
 
         {/* Secondary Projects Grid */}
         {secondary.length > 0 && (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mt-5 items-stretch">
             {secondary.map((project, idx) => (
-              <Reveal key={project.name} delay={idx * 50}>
+              <Reveal key={project.name} delay={idx * 50} className="h-full">
                 <article
                   onMouseMove={handleSpotlightMove}
                   className="pro-card rounded-2xl p-6 h-full flex flex-col"
