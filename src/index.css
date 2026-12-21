@@ -2,22 +2,236 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Dark palette (default): refined obsidian + crisp hairline borders */
+  --bg: #09090b;
+  --bg-alt: #0d0d11;
+  --surface: #111116;
+  --surface-elevated: #16161d;
+  --surface-chip: #181820;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #7c7c87;
+  --accent: #818cf8;
+  --accent-strong: #a5b4fc;
+  --accent-2: #22d3ee;
+  --accent-soft: rgba(129, 140, 248, 0.12);
+  --accent-2-soft: rgba(34, 211, 238, 0.1);
+  --accent-gradient: linear-gradient(135deg, #818cf8 0%, #22d3ee 100%);
+  --btn-bg: #fafafa;
+  --btn-text: #09090b;
+  --nav-bg: rgba(13, 13, 17, 0.78);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --spotlight: rgba(129, 140, 248, 0.14);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px -24px rgba(0, 0, 0, 0.75);
+  --shadow-elevated: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="light"] {
+  --bg: #fcfcfd;
+  --bg-alt: #f4f4f6;
+  --surface: #ffffff;
+  --surface-elevated: #f8f8fa;
+  --surface-chip: #f1f1f5;
+  --border: rgba(9, 9, 11, 0.085);
+  --border-strong: rgba(9, 9, 11, 0.18);
+  --text: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #6e6e78;
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-2: #0284c7;
+  --accent-soft: rgba(79, 70, 229, 0.085);
+  --accent-2-soft: rgba(2, 132, 199, 0.085);
+  --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #0284c7 100%);
+  --btn-bg: #09090b;
+  --btn-text: #fafafa;
+  --nav-bg: rgba(255, 255, 255, 0.84);
+  --grid-line: rgba(9, 9, 11, 0.042);
+  --spotlight: rgba(79, 70, 229, 0.07);
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.04),
+    0 12px 30px -18px rgba(9, 9, 11, 0.08);
+  --shadow-elevated: 0 20px 50px -18px rgba(9, 9, 11, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Accessible keyboard focus indicator */
-:focus-visible {
-  outline: 2px solid #7c6cf2;
-  outline-offset: 2px;
+section {
+  scroll-margin-top: 96px;
 }
 
-/* Subtle scroll-reveal animation */
+::selection {
+  background: rgba(129, 140, 248, 0.28);
+  color: var(--text);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle architectural grid background for hero */
+.hero-grid-bg {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 35%,
+    #000 35%,
+    transparent 100%
+  );
+}
+
+/* Gradient accent text */
+.gradient-text {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Premium card with hairline border & subtle cursor spotlight */
+.pro-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+  overflow: hidden;
+}
+
+.pro-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    var(--spotlight),
+    transparent 60%
+  );
+}
+
+.pro-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.pro-card:hover::after {
+  opacity: 1;
+}
+
+.pro-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Clean static card variant (no lift) */
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.24s ease, background-color 0.24s ease;
+}
+
+/* Contribution card subtle hover lift */
+.contribution-card {
+  transition: transform 0.22s ease, border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.contribution-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong) !important;
+}
+
+/* Skill tags */
+.skill-tag {
+  transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.skill-tag:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent) !important;
+}
+
+/* Primary button (high-contrast monochrome inversion like Vercel/Linear) */
+.btn-primary-pro {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid transparent;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-pro:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+  box-shadow: 0 10px 26px -10px rgba(129, 140, 248, 0.45);
+}
+
+.btn-secondary-pro {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  transition: transform 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-secondary-pro:hover {
+  transform: translateY(-1px);
+  background: var(--surface-elevated);
+}
+
+/* Subtle availability pulse dot */
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+.status-dot {
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+/* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -26,38 +240,22 @@ body {
   transform: translateY(0);
 }
 
-/* Contribution cards subtle hover lift */
-.contribution-card {
-  transition: transform 0.22s ease, border-color 0.22s ease,
-    box-shadow 0.22s ease;
+/* Keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-.contribution-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(124, 108, 242, 0.45);
-}
-
-/* Skill tags subtle hover feedback */
-.skill-tag {
-  transition: transform 0.18s ease, border-color 0.18s ease;
-}
-
-.skill-tag:hover {
-  transform: translateY(-1px);
-  border-color: rgba(63, 217, 232, 0.5);
-}
-
-/* Skip link for keyboard navigation */
 .skip-link {
   position: absolute;
   top: -100px;
   left: 16px;
-  z-index: 100;
+  z-index: 120;
   padding: 10px 16px;
   border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
-  background: #4f46e5;
+  background: var(--accent);
   color: #ffffff;
   transition: top 0.15s ease;
 }
@@ -66,7 +264,7 @@ body {
   top: 12px;
 }
 
-/* Respect reduced motion preferences */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -78,25 +276,24 @@ body {
     transition: none !important;
   }
 
-  .floaty,
-  .spin-slow,
-  .pulse-dot {
+  .status-dot {
     animation: none !important;
   }
 
-  .glow,
-  .glow::before,
+  .pro-card,
+  .pro-card::after,
   .contribution-card,
   .skill-tag,
-  .btn-primary,
-  .navlink::after {
+  .btn-primary-pro,
+  .btn-secondary-pro {
     transition: none !important;
   }
 
-  .glow:hover,
+  .pro-card:hover,
   .contribution-card:hover,
   .skill-tag:hover,
-  .btn-primary:hover {
+  .btn-primary-pro:hover,
+  .btn-secondary-pro:hover {
     transform: none !important;
   }
 }

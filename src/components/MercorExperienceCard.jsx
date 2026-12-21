@@ -1,37 +1,32 @@
 import React from "react";
-import { Calendar, MapPin, Briefcase, Lock, ExternalLink } from "lucide-react";
+import { Briefcase, Calendar, ExternalLink, Lock, MapPin } from "lucide-react";
+import { handleSpotlightMove } from "../hooks/useSpotlight.js";
 import ContributionCard from "./ContributionCard.jsx";
 
-export default function MercorExperienceCard({ data, C, isDark, fontDisplay }) {
-  const accentVioletText = isDark ? "#A499FF" : C.violet;
-
+export default function MercorExperienceCard({ data }) {
   return (
     <article
-      className="rounded-2xl overflow-hidden transition-shadow duration-300"
-      style={{
-        background: C.card,
-        border: `1px solid ${C.border}`,
-        boxShadow: C.cardShadow,
-      }}
+      onMouseMove={handleSpotlightMove}
+      className="pro-card rounded-3xl"
+      style={{ borderColor: "var(--border-strong)" }}
       aria-labelledby="mercor-role-heading"
     >
-      {/* Subtle top accent bar */}
+      {/* Subtle hairline top accent */}
       <div
-        className="h-1 w-full"
-        style={{ background: C.gradient }}
+        className="h-[2px] w-full"
+        style={{ background: "var(--accent-gradient)" }}
         aria-hidden="true"
       />
 
-      <div className="p-6 md:p-8 lg:p-9">
-        {/* Card Header: Logo/Monogram + Role + Metadata */}
+      <div className="p-6 md:p-8 lg:p-10">
+        {/* Header */}
         <header className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
           <div className="flex items-start gap-4">
-            {/* Official logo when provided, clean typographic monogram otherwise */}
             <div
-              className="w-12 h-12 md:w-14 md:h-14 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden"
+              className="w-12 h-12 md:w-14 md:h-14 rounded-2xl flex items-center justify-center flex-shrink-0 overflow-hidden"
               style={{
-                background: isDark ? "#0D1320" : "#F1F5F9",
-                border: `1px solid ${isDark ? C.violet + "4D" : C.violet + "33"}`,
+                background: "var(--surface-chip)",
+                border: "1px solid var(--border-strong)",
               }}
               aria-hidden={!data.logoSrc}
             >
@@ -42,76 +37,66 @@ export default function MercorExperienceCard({ data, C, isDark, fontDisplay }) {
                   className="w-8 h-8 object-contain"
                 />
               ) : (
-                <span
-                  style={{
-                    fontFamily: fontDisplay,
-                    fontWeight: 700,
-                    fontSize: 22,
-                    letterSpacing: -0.5,
-                    background: C.gradient,
-                    WebkitBackgroundClip: "text",
-                    backgroundClip: "text",
-                    color: "transparent",
-                  }}
-                >
+                <span className="gradient-text font-display font-bold text-[24px] tracking-[-0.04em]">
                   {data.company.charAt(0)}
                 </span>
               )}
             </div>
 
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <div className="flex flex-wrap items-center gap-2">
                 {data.companyUrl ? (
                   <a
                     href={data.companyUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:opacity-85 transition-opacity"
-                    style={{
-                      fontFamily: fontDisplay,
-                      fontWeight: 600,
-                      fontSize: 15,
-                      color: C.cyan,
-                    }}
+                    className="inline-flex items-center gap-1.5 font-display font-semibold text-[15px] hover:opacity-80 transition-opacity"
+                    style={{ color: "var(--accent-2)" }}
                   >
                     <span>{data.company}</span>
                     <ExternalLink size={13} aria-hidden="true" />
                   </a>
                 ) : (
                   <span
-                    style={{
-                      fontFamily: fontDisplay,
-                      fontWeight: 600,
-                      fontSize: 15,
-                      color: C.cyan,
-                    }}
+                    className="font-display font-semibold text-[15px]"
+                    style={{ color: "var(--accent-2)" }}
                   >
                     {data.company}
                   </span>
                 )}
 
                 <span
-                  className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium"
+                  className="inline-flex items-center gap-1 font-mono-tech text-[11px] font-medium px-2.5 py-0.5 rounded-full"
                   style={{
-                    background: isDark ? `${C.violet}1F` : `${C.violet}12`,
-                    border: `1px solid ${isDark ? C.violet + "44" : C.violet + "33"}`,
-                    color: accentVioletText,
+                    background: "var(--accent-soft)",
+                    border: "1px solid var(--border)",
+                    color: "var(--accent-strong)",
                   }}
                 >
-                  <Briefcase size={11} aria-hidden="true" />
+                  <Briefcase size={10.5} aria-hidden="true" />
                   {data.employmentType}
+                </span>
+
+                <span
+                  className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full"
+                  style={{
+                    background: "rgba(34, 197, 94, 0.12)",
+                    color: "#22C55E",
+                    border: "1px solid rgba(34, 197, 94, 0.25)",
+                  }}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" aria-hidden="true" />
+                  Active
                 </span>
               </div>
 
               <h3
                 id="mercor-role-heading"
+                className="font-display font-bold tracking-[-0.025em] mt-2"
                 style={{
-                  fontFamily: fontDisplay,
-                  fontWeight: 700,
-                  fontSize: "clamp(19px, 2.6vw, 24px)",
-                  lineHeight: 1.25,
-                  color: C.text,
-                  marginTop: 6,
+                  fontSize: "clamp(20px, 2.7vw, 26px)",
+                  lineHeight: 1.2,
+                  color: "var(--text)",
                 }}
               >
                 {data.role}
@@ -119,87 +104,61 @@ export default function MercorExperienceCard({ data, C, isDark, fontDisplay }) {
             </div>
           </div>
 
-          {/* Right Metadata Pills */}
-          <div className="flex flex-wrap items-center gap-2.5 lg:justify-end flex-shrink-0">
+          {/* Right Meta Chips */}
+          <div className="flex flex-wrap items-center gap-2 lg:justify-end flex-shrink-0">
             <span
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium"
+              className="inline-flex items-center gap-1.5 font-mono-tech text-[11.5px] px-3 py-1.5 rounded-lg"
               style={{
-                background: C.chipBg,
-                border: `1px solid ${C.border}`,
-                color: C.text,
+                background: "var(--surface-chip)",
+                border: "1px solid var(--border)",
+                color: "var(--text)",
               }}
             >
-              <Calendar size={13} color={C.cyan} aria-hidden="true" />
+              <Calendar size={12.5} style={{ color: "var(--accent-2)" }} aria-hidden="true" />
               {data.duration}
             </span>
             <span
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium"
+              className="inline-flex items-center gap-1.5 font-mono-tech text-[11.5px] px-3 py-1.5 rounded-lg"
               style={{
-                background: C.chipBg,
-                border: `1px solid ${C.border}`,
-                color: C.text,
+                background: "var(--surface-chip)",
+                border: "1px solid var(--border)",
+                color: "var(--text)",
               }}
             >
-              <MapPin size={13} color={accentVioletText} aria-hidden="true" />
+              <MapPin size={12.5} style={{ color: "var(--accent-strong)" }} aria-hidden="true" />
               {data.location}
             </span>
           </div>
         </header>
 
-        {/* Professional Summary */}
+        {/* Summary */}
         <p
-          className="mt-6"
-          style={{
-            fontSize: 15,
-            lineHeight: 1.75,
-            color: C.sub,
-            maxWidth: "74ch",
-          }}
+          className="mt-6 text-[15px] leading-[1.78]"
+          style={{ color: "var(--text-secondary)", maxWidth: "74ch" }}
         >
           {data.summary}
         </p>
 
-        {/* Core Contribution Areas */}
+        {/* Contribution Grid */}
         <div className="mt-8">
           <h4
-            className="mb-4"
-            style={{
-              fontFamily: fontDisplay,
-              fontWeight: 600,
-              fontSize: 13,
-              letterSpacing: 1.4,
-              textTransform: "uppercase",
-              color: accentVioletText,
-            }}
+            className="font-mono-tech text-[11.5px] uppercase tracking-[0.14em] font-medium mb-4"
+            style={{ color: "var(--text-muted)" }}
           >
             Core Contribution Areas
           </h4>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {data.contributions.map((item) => (
-              <ContributionCard
-                key={item.id}
-                item={item}
-                C={C}
-                isDark={isDark}
-                fontDisplay={fontDisplay}
-              />
+              <ContributionCard key={item.id} item={item} />
             ))}
           </div>
         </div>
 
-        {/* Technical Skill Tags */}
+        {/* Skill Tags */}
         <div className="mt-8">
           <h4
-            className="mb-3"
-            style={{
-              fontFamily: fontDisplay,
-              fontWeight: 600,
-              fontSize: 12.5,
-              letterSpacing: 1.2,
-              textTransform: "uppercase",
-              color: C.sub,
-            }}
+            className="font-mono-tech text-[11.5px] uppercase tracking-[0.14em] font-medium mb-3"
+            style={{ color: "var(--text-muted)" }}
           >
             Relevant Skills &amp; Technologies
           </h4>
@@ -210,11 +169,11 @@ export default function MercorExperienceCard({ data, C, isDark, fontDisplay }) {
             {data.skills.map((skill) => (
               <li
                 key={skill}
-                className="skill-tag px-3 py-1 rounded-full text-xs font-medium"
+                className="skill-tag font-mono-tech text-[11.5px] font-medium px-3 py-1 rounded-lg"
                 style={{
-                  background: isDark ? `${C.violet}12` : `${C.violet}0D`,
-                  border: `1px solid ${isDark ? C.violet + "33" : C.violet + "28"}`,
-                  color: isDark ? "#D7DDF0" : "#1E293B",
+                  background: "var(--surface-chip)",
+                  border: "1px solid var(--border)",
+                  color: "var(--text)",
                 }}
               >
                 {skill}
@@ -225,20 +184,13 @@ export default function MercorExperienceCard({ data, C, isDark, fontDisplay }) {
 
         {/* Subtle Confidentiality Note */}
         <footer
-          className="mt-8 pt-4 flex items-start gap-2.5"
+          className="mt-8 pt-4 flex items-start gap-2.5 text-[12.5px] leading-[1.6]"
           style={{
-            borderTop: `1px solid ${C.border}`,
-            fontSize: 12.5,
-            lineHeight: 1.6,
-            color: C.sub,
+            borderTop: "1px solid var(--border)",
+            color: "var(--text-muted)",
           }}
         >
-          <Lock
-            size={14}
-            color={C.sub}
-            className="flex-shrink-0 mt-[3px]"
-            aria-hidden="true"
-          />
+          <Lock size={13.5} className="flex-shrink-0 mt-[3px]" aria-hidden="true" />
           <p>{data.confidentialityNote}</p>
         </footer>
       </div>
