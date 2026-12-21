@@ -43,7 +43,7 @@ const PROFILE = {
   email: "nileshsanpada@gmail.com",
   phone: "+91 8827256350",
   github: "https://github.com/Nileshsanpada",
-  linkedin: "https://linkedin.com/in/nilesh-sanpada",
+  linkedin: "https://www.linkedin.com/in/nilesh-sanpada-83446b212/",
   resumeUrl: "/resume.pdf",
 };
 
