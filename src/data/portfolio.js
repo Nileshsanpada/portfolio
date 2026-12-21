@@ -30,7 +30,7 @@ export const PROFILE = {
 
 export const HERO_METRICS = [
   { value: "Mercor", label: "AI Evaluation · Contract" },
-  { value: "7", label: "Engineering Projects" },
+  { value: "8", label: "Engineering Projects" },
   { value: "8.0 / 10", label: "B.Tech CSE CGPA" },
   { value: "3", label: "Certifications" },
 ];
@@ -218,6 +218,48 @@ export const SERVICES = [
 export const PROJECT_CATEGORIES = ["All", "AI & GenAI", "Backend & APIs", "Full-Stack"];
 
 export const PROJECTS = [
+  {
+    name: "AgentOps AI",
+    subtitle: "Multi-Agent Research & Decision Platform",
+    category: "AI & GenAI",
+    featured: true,
+    label: "Multi-Agent · RAG · LangGraph",
+    desc: "Production-oriented multi-agent research and decision intelligence platform combining FastAPI, PostgreSQL with pgvector, LangGraph, LangChain, and Next.js (TypeScript) for stateful orchestration, hybrid RAG retrieval, claim verification, LLM evaluation, and analytics.",
+    problem:
+      "Single-prompt chatbots struggle with multi-step research, private document grounding, factual claim verification, human approval checkpoints, and reproducible quality measurement.",
+    implementation:
+      "Built a 6-agent LangGraph StateGraph (Supervisor, Research, Retrieval, Analysis, Verification, Report) with parallel web and hybrid RRF retrieval, SSE streaming, JWT refresh rotation, PDF/Markdown export, and a Next.js App Router dashboard with React Flow and Recharts.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "PostgreSQL",
+      "pgvector",
+      "Next.js",
+      "TypeScript",
+      "Docker",
+    ],
+    highlights: [
+      "6-agent LangGraph workflow with bounded verification loops",
+      "Hybrid vector + keyword RRF retrieval & reranking",
+      "Deterministic, reference-based & LLM-judge evaluation",
+      "SSE live timeline, JWT refresh rotation & CI pipeline",
+    ],
+    previewLines: [
+      "ORCH    LangGraph StateGraph (6 agents)",
+      "RAG     pgvector + keyword RRF + rerank",
+      "API     FastAPI · SSE · JWT rotation",
+      "TESTS   Ruff + Pytest + TS + Next build",
+    ],
+    diagram: [
+      { label: "Next.js TS", sub: "Studio + Flow" },
+      { label: "FastAPI", sub: "JWT + SSE" },
+      { label: "LangGraph", sub: "6-Agent Graph" },
+      { label: "pgvector DB", sub: "Hybrid RAG" },
+    ],
+    link: null,
+    githubLink: "https://github.com/Nileshsanpada/agentops-ai",
+  },
   {
     name: "AI-Powered Customer Support RAG Chatbot",
     subtitle: "Context-Aware Support Assistant",
